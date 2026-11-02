@@ -11,10 +11,18 @@ const achievementView = (a: Row) => ({ ...pick(a, "id key title description icon
 const escapeXml = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]!);
 async function reportData(store: Store) {
 	const [users, assignments, chores, vacations, unlocks, transactions] = await Promise.all([store.rows("users"), store.rows("chore_assignments"), store.rows("chores"), store.rows("vacation_periods"), store.rows("user_achievements"), store.rows("point_transactions")]);
-	return { users, assignments, chores, vacations, unlocks, transactions };
+	// Reversals reference the original positive transaction, so charts/weekly
+	// totals correct its earning date even when undo happens in a later week.
+	const corrections = new Map<string, number>();
+	for (const t of transactions) if (["chore_reversal", "achievement_reversal"].includes(String(t.type))) {
+		const key = `${t.user_id}:${t.reference_id}`;
+		corrections.set(key, (corrections.get(key) ?? 0) + Number(t.amount));
+	}
+	const earnedTransactions: Row[] = transactions.filter(t => Number(t.amount) > 0).map(t => ({ ...t, amount: Number(t.amount) + (corrections.get(`${t.user_id}:${t.id}`) ?? 0) }));
+	return { users, assignments, chores, vacations, unlocks, transactions, earnedTransactions };
 }
 function completion(assignments: Row[], uid: number, from: string) {
-	const rows = assignments.filter(a => a.user_id === uid && String(a.date) >= from);
+	const rows = assignments.filter(a => a.user_id === uid && String(a.date) >= from && String(a.date) <= day());
 	const completed = rows.filter(done).length;
 	return { total: rows.length, completed, rate: rows.length ? round(completed / rows.length * 100, 1) : 0 };
 }
@@ -48,7 +56,7 @@ export function registerReports(api: BusinessRouter) {
 	api.add({ method: "get", path: "/api/stats/party", role: "authenticated", async run({ store }) {
 			const data = await reportData(store), users = data.users.filter(u => u.is_active).sort((a, b) => String(a.role).localeCompare(String(b.role)) || String(a.display_name).localeCompare(String(b.display_name))), kids = users.filter(u => u.role === "kid"), today = day(), cutoff = addDays(today, -2);
 			const name = new Map(users.map(u => [u.id, u.display_name || u.username]));
-			const activity: Row[] = data.transactions.filter(t => Number(t.amount) > 0 && ["chore_complete", "achievement", "event_multiplier"].includes(String(t.type)) && String(t.created_at) >= cutoff).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).slice(0, 20).map(t => ({ type: "xp", user_id: t.user_id, user_name: name.get(t.user_id) ?? "Unknown", description: t.description, xp: t.amount, timestamp: t.created_at }));
+			const activity: Row[] = data.earnedTransactions.filter(t => Number(t.amount) > 0 && ["chore_complete", "achievement", "event_multiplier"].includes(String(t.type)) && String(t.created_at) >= cutoff).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).slice(0, 20).map(t => ({ type: "xp", user_id: t.user_id, user_name: name.get(t.user_id) ?? "Unknown", description: t.description, xp: t.amount, timestamp: t.created_at }));
 			for (const n of (await store.rows("notifications", Prisma.sql `WHERE type = 'avatar_item_drop'`)).filter(n => String(n.created_at) >= cutoff).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).slice(0, 10))
 				activity.push({ type: "avatar_drop", user_id: n.user_id, user_name: name.get(n.user_id) ?? "Unknown", description: n.message, timestamp: n.created_at });
 			let family_streak = 0;
@@ -65,7 +73,7 @@ export function registerReports(api: BusinessRouter) {
 		} });
 	api.add({ method: "get", path: "/api/stats/leaderboard", role: "authenticated", async run({ store }) {
 			const data = await reportData(store), start = monday(day()), end = addDays(start, 6), weekly = new Map<unknown, number>();
-			for (const t of data.transactions)
+			for (const t of data.earnedTransactions)
 				if (Number(t.amount) > 0 && String(t.created_at).slice(0, 10) >= start && String(t.created_at).slice(0, 10) <= end)
 					weekly.set(t.user_id, (weekly.get(t.user_id) ?? 0) + Number(t.amount));
 			const kids = data.users.filter(u => u.role === "kid" && u.is_active).sort((a, b) => (weekly.get(b.id) ?? 0) - (weekly.get(a.id) ?? 0));
@@ -102,7 +110,7 @@ export function registerReports(api: BusinessRouter) {
 				return { days: [], summary: {} };
 			const days = Array.from({ length: 30 }, (_, i) => {
 				const date = addDays(day(), i - 29), assignments = data.assignments.filter(a => uids.has(Number(a.user_id)) && a.date === date), completed = assignments.filter(done).length;
-				return { date, xp: data.transactions.filter(t => uids.has(Number(t.user_id)) && Number(t.amount) > 0 && String(t.created_at).slice(0, 10) === date).reduce((n, t) => n + Number(t.amount), 0), completed, total: assignments.length, rate: assignments.length ? round(completed / assignments.length) : 0 };
+				return { date, xp: data.earnedTransactions.filter(t => uids.has(Number(t.user_id)) && String(t.created_at).slice(0, 10) === date).reduce((n, t) => n + Number(t.amount), 0), completed, total: assignments.length, rate: assignments.length ? round(completed / assignments.length) : 0 };
 			});
 			const xp = days.reduce((n, d) => n + d.xp, 0), completed = days.reduce((n, d) => n + d.completed, 0), total = days.reduce((n, d) => n + d.total, 0);
 			return { days, summary: { total_xp: xp, total_completed: completed, total_assigned: total, avg_daily_xp: round(xp / 30, 1), completion_rate: total ? round(completed / total) : 0 } };

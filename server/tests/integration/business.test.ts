@@ -129,11 +129,11 @@ describe("chore and calendar lifecycle", () => {
 		await assign(c.id);
 		expect((await store.rows("chore_assignments"))[0].status).toBe("verified");
 		await req("post", `/api/chores/${c.id}/uncomplete`).expect(200);
-		expect((await store.one("users", kid, "User"))).toMatchObject({ points_balance: 3, total_points_earned: 23 });
+		expect((await store.one("users", kid, "User"))).toMatchObject({ points_balance: 0, total_points_earned: 0 });
 		await req("delete", `/api/chores/${c.id}`).expect(204);
 		expect(await db.prisma.chore_assignments.count()).toBe(1);
-		expect(await db.prisma.user_achievements.count()).toBe(1);
-		await req("get", `/api/stats/achievements/${a.id}/badge`, kid).expect("Content-Type", /image\/svg\+xml/).expect(200);
+		expect(await db.prisma.user_achievements.count()).toBe(0);
+		await req("get", `/api/stats/achievements/${a.id}/badge`, kid).expect(403);
 		expect(await db.prisma.$queryRaw `PRAGMA foreign_key_check`).toEqual([]);
 	});
 	it("rolls back verification, points and unlocks if a notification write fails", async () => {

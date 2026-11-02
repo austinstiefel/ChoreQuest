@@ -19,9 +19,10 @@ async function snapshot(db: Awaited<ReturnType<typeof disposableDatabase>>, inst
 it("uses Python's local daily/Monday boundaries while reporting transaction dates in UTC", async () => {
 	const db = await database();
 	const sunday = await snapshot(db, "2026-11-02T05:59:59.000Z", "America/Chicago");
-	expect(sunday).toMatchObject({ today: "2026-11-01", utcDay: "2026-11-02", offset: 360, week: "2026-10-26", weekEnd: "2026-11-01", weeklyXp: 0, spinAvailable: true, spinDates: ["2026-11-01"], recurrence: { weekly: false, fortnightly: false } });
+	// The fixed UTC creation instant is Sunday evening in Chicago, not Monday.
+	expect(sunday).toMatchObject({ today: "2026-11-01", utcDay: "2026-11-02", offset: 360, week: "2026-10-26", weekEnd: "2026-11-01", weeklyXp: 0, spinAvailable: true, spinDates: ["2026-11-01"], recurrence: { weekly: true, fortnightly: false } });
 	const monday = await snapshot(db, "2026-11-02T06:00:00.000Z", "America/Chicago");
-	expect(monday).toMatchObject({ today: "2026-11-02", week: "2026-11-02", spinAvailable: true, spinDates: ["2026-11-01", "2026-11-02"], recurrence: { weekly: true, fortnightly: false } });
+	expect(monday).toMatchObject({ today: "2026-11-02", week: "2026-11-02", spinAvailable: true, spinDates: ["2026-11-01", "2026-11-02"], recurrence: { weekly: false, fortnightly: false } });
 	expect(monday.weeklyXp).toBeGreaterThan(0); // UTC-Monday transactions now belong to the local current week
 }, 30000);
 it("does not reset spins, vacations or date arithmetic at a daylight-saving clock jump", async () => {

@@ -41,6 +41,11 @@ export async function planEvents(store: Store, endpoint: Endpoint, user: Authent
 			send(Number(target.id), "chore_verified", data);
 		}
 	}
+	if (path.endsWith("/uncomplete")) {
+		const target = object(row.user);
+		send(Number(target.id), "data_changed", { entity: "points" });
+		send(Number(target.id), "data_changed", { entity: "user" });
+	}
 	if (path === "/api/calendar/trade" || /\/trade\/:notification_id\/(accept|deny)$/.test(path)) {
 		for (const n of notifications.filter(n => ["trade_proposed", "trade_accepted", "trade_denied"].includes(String(n.type)))) {
 			const assignment = await store.one("chore_assignments", Number(n.reference_id), "Assignment"), chore = await store.one("chores", Number(assignment.chore_id), "Chore");

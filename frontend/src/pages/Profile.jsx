@@ -153,6 +153,18 @@ export default function Profile() {
   const [achievementsLoading, setAchievementsLoading] = useState(false);
   const [showAchievements, setShowAchievements] = useState(false);
   const [showProgress, setShowProgress] = useState(false);
+  const [progressRevision, setProgressRevision] = useState(0);
+
+  useEffect(() => {
+    const changed = (event) => {
+      const message = event.detail;
+      if (message?.type === 'achievement_unlocked' || message?.type === 'data_changed' && ['points', 'user', 'connection'].includes(message.data?.entity)) {
+        setProgressRevision(revision => revision + 1);
+      }
+    };
+    window.addEventListener('ws:message', changed);
+    return () => window.removeEventListener('ws:message', changed);
+  }, []);
 
   const [pin, setPin] = useState('');
   const [pinSaving, setPinSaving] = useState(false);
@@ -170,33 +182,37 @@ export default function Profile() {
 
   useEffect(() => {
     if (!isKid) return;
+    let active = true;
     (async () => {
       setStatsLoading(true);
       try {
         const data = await api('/api/stats/me');
-        setStats(data);
+        if (active) setStats(data);
       } catch {
-        setStats(null);
+        if (active) setStats(null);
       } finally {
-        setStatsLoading(false);
+        if (active) setStatsLoading(false);
       }
     })();
-  }, [isKid]);
+    return () => { active = false; };
+  }, [isKid, progressRevision]);
 
   useEffect(() => {
-    if (!showAchievements || achievements.length > 0) return;
+    if (!showAchievements) return;
+    let active = true;
     (async () => {
       setAchievementsLoading(true);
       try {
         const data = await api('/api/stats/achievements/all');
-        setAchievements(Array.isArray(data) ? data : []);
+        if (active) setAchievements(Array.isArray(data) ? data : []);
       } catch {
-        setAchievements([]);
+        if (active) setAchievements([]);
       } finally {
-        setAchievementsLoading(false);
+        if (active) setAchievementsLoading(false);
       }
     })();
-  }, [showAchievements, achievements.length]);
+    return () => { active = false; };
+  }, [showAchievements, progressRevision]);
 
   const saveDisplayName = async () => {
     if (!displayName.trim()) return;

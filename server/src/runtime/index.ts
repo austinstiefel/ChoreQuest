@@ -12,7 +12,7 @@ import { createPrismaAuthUserRepository } from "../middleware/auth.js";
 import { SocketHub } from "./websocket.js";
 import { initializeVapid, loadPushConfig, type PushConfig } from "./vapid.js";
 import { PushService, type PushSender } from "./push.js";
-import { DailyScheduler, resetHour } from "./scheduler.js";
+import { DailyScheduler, maintainDaily, resetHour } from "./scheduler.js";
 export interface RuntimeOptions {
 	uploads?: UploadStorage;
 	pushConfig?: PushConfig;
@@ -27,7 +27,7 @@ export async function createRuntime(prisma: PrismaClient, config: AuthConfig, op
 	if (options.staticDirectory && !(await stat(resolve(options.staticDirectory, "index.html"))).isFile())
 		throw new Error("STATIC_DIR must contain a built frontend index.html");
 	const keys = await initializeVapid(prisma, pushConfig), auth = createPrismaAuthRepository(prisma);
-	const hub = new SocketHub(config, createPrismaAuthUserRepository(prisma)), push = new PushService(prisma, keys, pushConfig, options.sender), scheduler = new DailyScheduler(prisma, hour);
+	const hub = new SocketHub(config, createPrismaAuthUserRepository(prisma)), push = new PushService(prisma, keys, pushConfig, options.sender), scheduler = new DailyScheduler(prisma, hour, maintainDaily, () => hub.publish([{ message: { type: "data_changed", data: { entity: "assignment" } } }]));
 	const business = await createBusinessRouter(prisma, config, options.uploads, { prepare: store => push.prepare(store), publish: events => hub.publish(events), emote: event => hub.publish([{ message: { type: "emote", data: event } }]), testPush: user => push.test(user), vapidPublicKey: async () => keys.publicKey });
 	const app = createApp(createAuthRouter({ config, repository: auth, profileChanged: user => hub.publish([{ excludeUser: user, message: { type: "data_changed", data: { entity: "user" } } }]) }), config, createAdminRouter({ config, auth, repository: createPrismaAdminRepository(prisma) }), business.router, options.staticDirectory);
 	let timer: NodeJS.Timeout | undefined, stopping: Promise<void> | undefined;

@@ -108,6 +108,11 @@ export const day = (date?: Date) => date ? date.toISOString().slice(0, 10) : (()
 	const now = new Date();
 	return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 })();
+/** A persisted UTC instant's calendar date in the configured process timezone. */
+export const localDate = (value: string | Date) => {
+	const date = sqliteDate(value);
+	return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+};
 export const addDays = (date: string, offset: number) => day(new Date(Date.parse(`${date}T00:00:00Z`) + offset * 86400000));
 export const weekday = (date: string) => (new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7;
 export const monday = (date: string) => addDays(date, -weekday(date));

@@ -1,6 +1,8 @@
 import { Prisma } from "@prisma/client";
 import { BusinessError, day, addDays, daysBetween, object, type Row, type Store } from "./store.js";
 import { pythonRound } from "./round.js";
+import { awardedPet, grantKey, recordFreeze, type Grant } from "./progressState.js";
+import { putState } from "../runtime/state.js";
 export async function notify(store: Store, userId: number, type: string, title: string, message: string, reference_type: string | null = null, reference_id: number | null = null) {
 	return store.insert("notifications", { user_id: userId, type, title, message, reference_type, reference_id, is_read: false });
 }
@@ -84,6 +86,7 @@ export async function advanceStreak(store: Store, user: Row, today = day()) {
 		const month = Number(today.slice(0, 4)) * 12 + Number(today.slice(5, 7));
 		if (!keep && Number(user.current_streak) > 0 && user.streak_freeze_month !== month) {
 			keep = true;
+			await recordFreeze(store, Number(user.id), last, today);
 			user.streak_freezes_used = Number(user.streak_freezes_used ?? 0) + 1;
 			user.streak_freeze_month = month;
 		}
@@ -93,40 +96,44 @@ export async function advanceStreak(store: Store, user: Row, today = day()) {
 	user.last_streak_date = today;
 	await store.update("users", Number(user.id), { current_streak: user.current_streak, longest_streak: user.longest_streak, last_streak_date: today, streak_freezes_used: user.streak_freezes_used, streak_freeze_month: user.streak_freeze_month });
 	if ([7, 30, 100].includes(Number(user.current_streak)))
-		await notify(store, Number(user.id), "streak_milestone", `${user.current_streak}-Day Streak!`, `You've completed quests ${user.current_streak} days in a row! Keep it up!`, "streak");
+		await notify(store, Number(user.id), "streak_milestone", `${user.current_streak}-Day Streak!`, `You've completed quests ${user.current_streak} days in a row! Keep it up!`, "streak", Number(user.current_streak));
 }
-/** Evaluate the same criteria in catalogue order, including awards earned
- * earlier in this pass. Caller owns the single encompassing transaction. */
+/** Shared reference criteria for awarding and evaluating surviving badges. */
+export function achievementSatisfied(a: Row, user: Row, assignments: Row[], redemptions: Row[], today: string): boolean {
+	const completed = assignments.filter(a => ["completed", "verified"].includes(String(a.status)));
+	const daily = assignments.filter(a => a.date === today && a.status !== "skipped");
+	const c = object(a.criteria);
+	const checks: Record<string, () => boolean> = {
+		total_completions: () => completed.length >= Number(c.count),
+		consecutive_days_all_complete: () => Number(user.current_streak) >= Number(c.days),
+		total_points_earned: () => Number(user.total_points_earned) >= Number(c.amount),
+		completion_before_time: () => completed.some(a => a.completed_at && new Date(String(a.completed_at)).getUTCHours() < Number(c.hour)),
+		streak_reached: () => Number(user.current_streak) >= Number(c.days),
+		total_redemptions: () => redemptions.length >= Number(c.count),
+		all_daily_before_time: () => daily.length > 0 && daily.every(a => a.status !== "pending" && (!a.completed_at || new Date(String(a.completed_at)).getUTCHours() < Number(c.hour))),
+		all_daily_completed: () => daily.length > 0 && daily.every(a => ["completed", "verified"].includes(String(a.status))),
+		pet_level_reached: () => Boolean(object(user.avatar_config).pet && object(user.avatar_config).pet !== "none" && petLevel(petXp(object(user.avatar_config))).level >= Number(c.level)),
+	};
+	return checks[String(c.type)]?.() ?? false;
+}
+/** Catalogue-order awards, including earlier bonuses in this transaction. */
 export async function achievements(store: Store, user: Row, today = day()) {
 	const all = await store.rows("achievements");
 	const owned = new Set((await store.rows("user_achievements", Prisma.sql `WHERE user_id = ${user.id}`)).map(a => a.achievement_id));
 	const assignments = await store.rows("chore_assignments", Prisma.sql `WHERE user_id = ${user.id}`);
-	const completed = assignments.filter(a => ["completed", "verified"].includes(String(a.status)));
-	const daily = assignments.filter(a => a.date === today && a.status !== "skipped");
 	const redemptions = await store.rows("reward_redemptions", Prisma.sql `WHERE user_id = ${user.id} AND status = 'approved'`);
 	for (const a of all) {
-		if (owned.has(a.id))
+		if (owned.has(a.id) || !achievementSatisfied(a, user, assignments, redemptions, today))
 			continue;
-		const c = object(a.criteria);
-		const checks: Record<string, () => boolean> = {
-			total_completions: () => completed.length >= Number(c.count),
-			consecutive_days_all_complete: () => Number(user.current_streak) >= Number(c.days),
-			total_points_earned: () => Number(user.total_points_earned) >= Number(c.amount),
-			completion_before_time: () => completed.some(a => a.completed_at && new Date(String(a.completed_at)).getUTCHours() < Number(c.hour)),
-			streak_reached: () => Number(user.current_streak) >= Number(c.days),
-			total_redemptions: () => redemptions.length >= Number(c.count),
-			all_daily_before_time: () => daily.length > 0 && daily.every(a => a.status !== "pending" && (!a.completed_at || new Date(String(a.completed_at)).getUTCHours() < Number(c.hour))),
-			all_daily_completed: () => daily.length > 0 && daily.every(a => ["completed", "verified"].includes(String(a.status))),
-			pet_level_reached: () => Boolean(object(user.avatar_config).pet && object(user.avatar_config).pet !== "none" && petLevel(petXp(object(user.avatar_config))).level >= Number(c.level)),
-		};
-		if (!checks[String(c.type)]?.())
-			continue;
-		await store.insert("user_achievements", { user_id: user.id, achievement_id: a.id, unlocked_at: new Date() });
+		const unlock = await store.insert("user_achievements", { user_id: user.id, achievement_id: a.id, unlocked_at: new Date() });
+		const pet = awardedPet(user, Math.max(0, Number(a.points_reward)));
+		let transactionId: number | null = null;
 		if (Number(a.points_reward) > 0) {
 			await award(store, user, Number(a.points_reward));
-			await points(store, Number(user.id), Number(a.points_reward), "achievement", `Achievement unlocked: ${a.title}`, Number(a.id));
+			transactionId = Number((await points(store, Number(user.id), Number(a.points_reward), "achievement", `Achievement unlocked: ${a.title}`, Number(a.id))).id);
 		}
-		await notify(store, Number(user.id), "achievement_unlocked", "Achievement Unlocked!", `You earned '${a.title}' — +${a.points_reward} XP!`, "achievement", Number(a.id));
+		const notification = await notify(store, Number(user.id), "achievement_unlocked", "Achievement Unlocked!", `You earned '${a.title}' — +${a.points_reward} XP!`, "achievement", Number(a.id));
+		await putState(store.db, grantKey(Number(user.id), Number(a.id)), { ...pet, unlockId: Number(unlock.id), transactionId, notificationId: Number(notification.id) } satisfies Grant);
 	}
 }
 export async function questDrop(store: Store, userId: number, difficulty: string, random: () => number = Math.random) {

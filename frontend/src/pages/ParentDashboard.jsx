@@ -20,6 +20,7 @@ import { api } from '../api/client';
 import { useAuth } from '../hooks/useAuth';
 import AvatarDisplay from '../components/AvatarDisplay';
 import Modal from '../components/Modal';
+import { localISO } from '../utils/calendarDates';
 
 export default function ParentDashboard() {
   const { user } = useAuth();
@@ -54,7 +55,7 @@ export default function ParentDashboard() {
 
       setFamilyStats(familyRes);
 
-      const today = new Date().toISOString().slice(0, 10);
+      const today = calendarRes.server_today || localISO();
       const todayAssignments = (calendarRes.days && calendarRes.days[today]) || [];
       const needsVerification = todayAssignments.filter(
         (a) => a.status === 'completed'

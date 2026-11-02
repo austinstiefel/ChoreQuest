@@ -4,6 +4,7 @@ import { api } from '../api/client';
 import { useAuth } from '../hooks/useAuth';
 import { useTheme } from '../hooks/useTheme';
 import { themedTitle, themedDescription } from '../utils/questThemeText';
+import { localISO as todayISO } from '../utils/calendarDates';
 import Modal from '../components/Modal';
 import QuestCreateModal from '../components/QuestCreateModal';
 import QuestAssignModal from '../components/QuestAssignModal';
@@ -79,19 +80,6 @@ function RecurrenceIndicator({ recurrence, customDays }) {
   );
 }
 
-function getMondayOfThisWeek() {
-  const now = new Date();
-  const day = now.getDay();
-  const diff = day === 0 ? -6 : 1 - day;
-  const monday = new Date(now);
-  monday.setDate(now.getDate() + diff);
-  return monday.toISOString().slice(0, 10);
-}
-
-function todayISO() {
-  return new Date().toISOString().slice(0, 10);
-}
-
 export default function Chores() {
   const { user } = useAuth();
   const { colorTheme } = useTheme();
@@ -135,9 +123,8 @@ export default function Chores() {
   const fetchAssignments = useCallback(async () => {
     if (!isKid) return;
     try {
-      const monday = getMondayOfThisWeek();
-      const today = todayISO();
-      const calendarRes = await api(`/api/calendar?week_start=${monday}`);
+      const calendarRes = await api('/api/calendar');
+      const today = calendarRes.server_today || todayISO();
       const dayAssignments = (calendarRes.days && calendarRes.days[today]) || [];
       setTodayAssignments(dayAssignments);
     } catch {

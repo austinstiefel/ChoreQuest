@@ -31,7 +31,7 @@ async function fixture() {
 	const category = await store.insert("chore_categories", { name: "Compatibility", icon: "star", colour: "#123456", is_default: false });
 	const c = await store.insert("chores", { title: "Python comparison", description: null, points: 10, difficulty: "easy", category_id: category.id, recurrence: "daily", custom_days: null, requires_photo: false, is_active: true, created_by: 1, created_at: "2026-03-02 00:00:00.123456" });
 	for (const user_id of [2, 3])
-		await store.insert("chore_assignment_rules", { chore_id: c.id, user_id, recurrence: "daily", custom_days: null, requires_photo: false, is_active: true });
+		await store.insert("chore_assignment_rules", { chore_id: c.id, user_id, recurrence: "daily", custom_days: null, requires_photo: false, is_active: true, created_at: "2026-03-02 00:00:00.123456" });
 	await store.insert("chore_rotations", { chore_id: c.id, kid_ids: [2, 3], cadence: "daily", current_index: 0, last_rotated: "2026-03-08 12:00:00.000000" });
 	for (const [id, last_streak_date] of [[2, "2026-03-06"], [3, "2026-03-04"]] as const)
 		await store.update("users", id, { current_streak: 8, last_streak_date, streak_freezes_used: 1 });

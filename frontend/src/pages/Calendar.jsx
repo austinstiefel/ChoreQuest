@@ -6,6 +6,7 @@ import { useSettings } from '../hooks/useSettings';
 import { useTheme } from '../hooks/useTheme';
 import { themedTitle } from '../utils/questThemeText';
 import Modal from '../components/Modal';
+import { localISO as toISO, addCalendarDays as addDays, calendarMonday } from '../utils/calendarDates';
 import {
   ChevronLeft,
   ChevronRight,
@@ -19,20 +20,9 @@ import {
   Trash2,
 } from 'lucide-react';
 
-function toISO(date) {
-  return date.toISOString().slice(0, 10);
-}
-
-function addDays(dateStr, n) {
-  const d = new Date(dateStr + 'T00:00:00');
-  d.setDate(d.getDate() + n);
-  return d.toISOString().slice(0, 10);
-}
-
 const SHORT_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-function statusStyle(assignment, dayStr) {
-  const today = new Date().toISOString().slice(0, 10);
+function statusStyle(assignment, dayStr, today) {
 
   if (assignment.status === 'verified') {
     return {
@@ -80,6 +70,7 @@ export default function Calendar() {
   const isKid = user?.role === 'kid';
 
   const [startDate, setStartDate] = useState(() => toISO(new Date()));
+  const [serverToday, setServerToday] = useState(() => toISO());
   const [assignments, setAssignments] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -102,12 +93,10 @@ export default function Calendar() {
     try {
       // The backend requires week_start to be a Monday. Our 7-day window
       // may span two Mon-Sun weeks, so fetch both if needed.
-      const d = new Date(startDate + 'T00:00:00');
-      const dayOfWeek = d.getDay(); // 0=Sun..6=Sat
-      const mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
-      const monday1 = addDays(startDate, mondayOffset);
+      const monday1 = calendarMonday(startDate);
 
       const data = await api(`/api/calendar?week_start=${monday1}`);
+      setServerToday(data.server_today || toISO());
       const byDay = {};
       for (let i = 0; i < 7; i++) {
         const dayKey = addDays(startDate, i);
@@ -219,7 +208,7 @@ export default function Calendar() {
   };
 
   const endDate = addDays(startDate, 6);
-  const today = toISO(new Date());
+  const today = serverToday;
   const isAtToday = startDate === today;
   const formatShortDate = (str) => {
     const d = new Date(str + 'T00:00:00');
@@ -342,7 +331,7 @@ export default function Calendar() {
                     </p>
                   )}
                   {dayAssignments.map((a) => {
-                    const style = statusStyle(a, dayStr);
+                    const style = statusStyle(a, dayStr, serverToday);
                     return (
                       <div
                         key={a.id}

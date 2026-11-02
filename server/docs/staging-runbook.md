@@ -118,11 +118,15 @@ path interpretation. Existing legacy preparation remains in `../prisma/README.md
 
 Environment names: required `STAGING_SECRET_KEY`, `STAGING_ADMIN_PASSWORD`;
 optional `STAGING_PORT` (8123), `STAGING_COOKIE_SECURE` (false for loopback HTTP),
-`STAGING_CORS_ORIGINS` (empty), `STAGING_TZ` (UTC), `STAGING_RESET_HOUR` (0 UTC),
+`STAGING_CORS_ORIGINS` (empty), `STAGING_TZ` (UTC), `STAGING_RESET_HOUR` (legacy, 0),
 `STAGING_VAPID_CONTACT` (set a real operator contact before provider acceptance).
 They map to `SECRET_KEY`, `INITIAL_ADMIN_PASSWORD`, `COOKIE_SECURE`, `CORS_ORIGINS`,
 `TZ`, `DAILY_RESET_HOUR`, `VAPID_CLAIM_EMAIL`. Default username/display name are
 Admin/Administrator. Token lifetime defaults remain 15 minutes / 30 days.
+Phase 8A keys daily maintenance to midnight in `TZ`, including DST. The legacy
+`DAILY_RESET_HOUR`/`STAGING_RESET_HOUR` is still accepted and validated (0–23) but
+does not shift that boundary. Set the intended IANA timezone before startup;
+do not change a populated household's timezone without reviewing date history.
 The runtime also supports paired `VAPID_PRIVATE_KEY`/`VAPID_PUBLIC_KEY`; staging
 defaults generate and retain their own database-backed pair, never production's.
 

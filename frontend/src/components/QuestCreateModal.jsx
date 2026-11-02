@@ -109,10 +109,9 @@ export default function QuestCreateModal({
       points: Number(form.points),
       difficulty: form.difficulty,
       category_id: Number(form.category_id),
-      // New quests from this flow don't set recurrence/photo on the chore itself
-      recurrence: 'once',
-      requires_photo: false,
-      assigned_user_ids: [],
+      // Schedule defaults belong only to creation. The assignment modal owns
+      // existing schedules; metadata edits must not reset them.
+      ...(!editingChore ? { recurrence: 'once', requires_photo: false, assigned_user_ids: [] } : {}),
     };
 
     try {

@@ -23,7 +23,7 @@ afterEach(async () => { vi.restoreAllMocks(); await db.dispose(); });
 async function chore(extra: Row = {}) {
 	const c = await store.insert("chores", { title: "Daily fixture", description: null, points: 10, difficulty: "easy", icon: null, category_id: category, recurrence: "daily", custom_days: null, requires_photo: false, is_active: true, created_by: admin, created_at: "2026-03-02 00:00:00.123456", ...extra });
 	for (const user_id of [kid, other])
-		await store.insert("chore_assignment_rules", { chore_id: c.id, user_id, recurrence: c.recurrence, custom_days: c.custom_days, requires_photo: false, is_active: true });
+		await store.insert("chore_assignment_rules", { chore_id: c.id, user_id, recurrence: c.recurrence, custom_days: c.custom_days, requires_photo: false, is_active: true, created_at: "2026-03-02 00:00:00.123456" });
 	return c;
 }
 async function worker(instant: string, tz = "America/Chicago", hour = 0) {
@@ -31,11 +31,11 @@ async function worker(instant: string, tz = "America/Chicago", hour = 0) {
 	return JSON.parse(result.stdout);
 }
 it.each(["-1", "24", "1.5", "not-an-hour", ""])("rejects invalid UTC reset-hour configuration (%s)", value => expect(() => resetHour({ DAILY_RESET_HOUR: value })).toThrow("DAILY_RESET_HOUR"));
-it("preserves the Python UTC trigger default and exact-hour boundary", () => {
+it("accepts legacy hour configuration without shifting local midnight", () => {
 	expect(resetHour({})).toBe(0);
 	expect(resetHour({ DAILY_RESET_HOUR: "23" })).toBe(23);
-	expect(dailySlot(new Date("2030-01-02T04:59:59Z"), 5)).toBe("2030-01-01T05:00:00.000Z");
-	expect(dailySlot(new Date("2030-01-02T05:00:00Z"), 5)).toBe("2030-01-02T05:00:00.000Z");
+	expect(dailySlot(new Date(2030, 0, 2, 4, 59, 59), 5)).toBe(new Date(2030, 0, 2).toISOString());
+	expect(dailySlot(new Date(2030, 0, 2, 5, 0, 0), 5)).toBe(new Date(2030, 0, 2).toISOString());
 });
 it("generates once per persisted slot and preserves completed assignments/history on rerun", async () => {
 	await chore();
@@ -71,21 +71,21 @@ it("coordinates independent Node processes and persists restart recovery without
 	expect((await store.rows("chore_assignments")).map(a => a.date).sort()).toEqual(["2030-01-02", "2030-01-02", "2030-01-07", "2030-01-07"]);
 	expect(await db.prisma.$queryRaw `PRAGMA foreign_key_check`).toEqual([]);
 }, 30000);
-it("preserves local dates and UTC execution slots across DST changes and east-of-UTC boundaries", async () => {
+it("persists local-midnight slots across DST changes and east-of-UTC boundaries", async () => {
 	await chore();
 	const before = await worker("2026-03-08T07:59:59Z"), after = await worker("2026-03-08T08:00:00Z");
 	expect(before).toMatchObject({ ran: true, today: "2026-03-08", offset: 360 });
 	expect(after).toMatchObject({ ran: false, today: "2026-03-08", offset: 300 });
 	expect(before.slot).toBe(after.slot);
 	const tokyo = await worker("2026-11-01T15:00:00Z", "Asia/Tokyo");
-	expect(tokyo).toMatchObject({ ran: true, today: "2026-11-02", slot: "2026-11-01T00:00:00.000Z" });
+	expect(tokyo).toMatchObject({ ran: true, today: "2026-11-02", slot: "2026-11-01T15:00:00.000Z" });
 }, 30000);
 it("reconciles a new local date on restart even if the current UTC execution slot already ran", async () => {
 	await chore();
 	const before = await worker("2026-11-02T05:59:59Z"), after = await worker("2026-11-02T06:00:00Z");
 	expect(before).toMatchObject({ ran: true, today: "2026-11-01" });
 	expect(after).toMatchObject({ ran: true, today: "2026-11-02" });
-	expect(before.slot).toBe(after.slot);
+	expect(before.slot).not.toBe(after.slot);
 	expect((await worker("2026-11-02T06:01:00Z")).ran).toBe(false);
 	expect(await db.prisma.chore_assignments.count()).toBe(4);
 }, 30000);
@@ -105,7 +105,7 @@ it("advances rotations once on an occurrence day but not on inactive/vacation da
 it("honors exclusions and legacy recurrence fallback without resurrecting removed slots", async () => {
 	const c = await chore();
 	await db.prisma.chore_assignment_rules.deleteMany();
-	await store.insert("chore_assignments", { chore_id: c.id, user_id: kid, date: "2026-03-01", status: "verified", completed_at: null, verified_at: null, verified_by: admin, photo_proof_path: null, feedback: null });
+	await store.insert("chore_assignments", { chore_id: c.id, user_id: kid, date: "2026-03-01", status: "verified", completed_at: null, verified_at: null, verified_by: admin, photo_proof_path: null, feedback: null, created_at: "2026-03-01 00:00:00.000000" });
 	await store.insert("chore_exclusions", { chore_id: c.id, user_id: kid, date: "2026-03-02" });
 	await write(db.prisma, store, tx => generateDaily(tx, "2026-03-02", new Date("2026-03-02T12:00:00Z")));
 	expect(await db.prisma.chore_assignments.count()).toBe(1);

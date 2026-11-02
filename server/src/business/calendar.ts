@@ -1,7 +1,8 @@
 import { Prisma } from "@prisma/client";
 import { BusinessError, day, monday, addDays, weekday, type Row } from "./store.js";
 import { notify } from "./gamification.js";
-import { assignmentProjection, generateWeek, rotationView } from "./scheduling.js";
+import { assignmentProjection, generateWeek, rotationView, tradeKey } from "./scheduling.js";
+import { putState } from "../runtime/state.js";
 import { cadence, ids, int, optional } from "./validation.js";
 import type { BusinessRouter } from "./router.js";
 export function registerCalendar(api: BusinessRouter) {
@@ -29,7 +30,7 @@ export function registerCalendar(api: BusinessRouter) {
 				delete user.streak_freeze_month;
 				days[String(a.date)].push({ ...view, requires_photo: photo, chore: { ...view.chore, requires_photo: photo } });
 			}
-			return { week_start: start, week_end: end, days };
+			return { week_start: start, week_end: end, server_today: day(), days };
 		} });
 	api.add({ method: "post", path: "/api/calendar/trade", role: "authenticated", rules: { assignment_id: int(), target_user_id: int() }, async run({ store, user, body }) {
 			const a = await store.one("chore_assignments", Number(body.assignment_id), "Assignment");
@@ -58,6 +59,11 @@ export function registerCalendar(api: BusinessRouter) {
 					if (conflict)
 						throw new BusinessError(409, "You already have this chore assigned on that date");
 					await store.update("chore_assignments", Number(a.id), { user_id: user.id });
+					await putState(store.db, tradeKey(Number(a.id)), true);
+					// The old owner's recurring rule must not recreate the traded slot.
+					// Keep this decision even if the acceptance notification is deleted.
+					if (!(await store.rows("chore_exclusions", Prisma.sql`WHERE chore_id=${a.chore_id} AND user_id=${a.user_id}`)).some(e => e.date === a.date))
+						await store.insert("chore_exclusions", { chore_id: a.chore_id, user_id: a.user_id, date: a.date });
 					// Resolve competing proposals for this slot so a stale recipient cannot
 					// take it again from the new owner. is_read alone is not a decision.
 					await store.db.$executeRaw `UPDATE notifications SET reference_type = 'trade_resolved', is_read = 1 WHERE reference_type = 'trade' AND type = 'trade_proposed' AND reference_id = ${a.id}`;

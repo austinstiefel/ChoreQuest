@@ -21,6 +21,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useSettings } from '../hooks/useSettings';
 import { useTheme } from '../hooks/useTheme';
 import { themedTitle } from '../utils/questThemeText';
+import { localISO as todayISO } from '../utils/calendarDates';
 import PointCounter from '../components/PointCounter';
 import StreakDisplay from '../components/StreakDisplay';
 import SpinWheel from '../components/SpinWheel';
@@ -31,19 +32,6 @@ import { QuestBoardOverlay, QuestBoardPageGlow, QuestBoardParticles, QuestBoardD
 import { renderPet, renderPetExtras, renderPetAccessory, buildPetColors } from '../components/avatar';
 
 // ---------- helpers ----------
-
-function getMondayOfThisWeek() {
-  const now = new Date();
-  const day = now.getDay(); // 0=Sun, 1=Mon, ...
-  const diff = day === 0 ? -6 : 1 - day;
-  const monday = new Date(now);
-  monday.setDate(now.getDate() + diff);
-  return monday.toISOString().slice(0, 10);
-}
-
-function todayISO() {
-  return new Date().toISOString().slice(0, 10);
-}
 
 function difficultyLabel(difficulty) {
   switch (difficulty) {
@@ -111,12 +99,10 @@ export default function KidDashboard() {
   const fetchData = useCallback(async () => {
     try {
       setError(null);
-      const monday = getMondayOfThisWeek();
-      const today = todayISO();
 
       const promises = [
         api('/api/chores'),
-        api(`/api/calendar?week_start=${monday}`),
+        api('/api/calendar'),
       ];
       if (spin_wheel_enabled) {
         promises.push(api('/api/spin/availability'));
@@ -126,6 +112,7 @@ export default function KidDashboard() {
       const results = await Promise.all(promises);
       const choresRes = results[0];
       const calendarRes = results[1];
+      const today = calendarRes.server_today || todayISO();
       const spinRes = spin_wheel_enabled ? results[2] : null;
       const statsRes = results[spin_wheel_enabled ? 3 : 2];
       if (statsRes) {
