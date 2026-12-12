@@ -1,0 +1,4038 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/admin/settings",
+    "role": "parent",
+    "source": "backend/routers/admin.py",
+    "line": 463,
+    "function": "get_settings",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "_parent",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "app_settings",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/hooks/useSettings.jsx",
+      "frontend/src/pages/AdminDashboard.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/Settings.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/settings/features",
+    "role": "authenticated",
+    "source": "backend/routers/admin.py",
+    "line": 475,
+    "function": "get_feature_settings",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "app_settings",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/hooks/useSettings.jsx",
+      "frontend/src/pages/AdminDashboard.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/Settings.jsx"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/api/admin/settings",
+    "role": "parent",
+    "source": "backend/routers/admin.py",
+    "line": 494,
+    "function": "update_settings",
+    "parameters": [
+      {
+        "name": "body",
+        "annotation": "SettingsUpdate",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "_parent",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "app_settings",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/hooks/useSettings.jsx",
+      "frontend/src/pages/AdminDashboard.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/Settings.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/announcements",
+    "role": "authenticated",
+    "source": "backend/routers/announcements.py",
+    "line": 16,
+    "function": "list_announcements",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "list[AnnouncementResponse]",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "announcements",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/Party.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/announcements",
+    "role": "parent",
+    "source": "backend/routers/announcements.py",
+    "line": 37,
+    "function": "create_announcement",
+    "parameters": [
+      {
+        "name": "body",
+        "annotation": "AnnouncementCreate",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "AnnouncementResponse",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "announcements",
+      "notifications",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager",
+      "Notification"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Party.jsx"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/announcements/{announcement_id}",
+    "role": "parent",
+    "source": "backend/routers/announcements.py",
+    "line": 81,
+    "function": "delete_announcement",
+    "parameters": [
+      {
+        "name": "announcement_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "announcements",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/Party.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/avatar/parts",
+    "role": "public",
+    "source": "backend/routers/avatar.py",
+    "line": 148,
+    "function": "get_avatar_parts",
+    "parameters": [],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/components/AvatarEditor.jsx",
+      "frontend/src/pages/AvatarShop.jsx"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/api/avatar",
+    "role": "authenticated",
+    "source": "backend/routers/avatar.py",
+    "line": 155,
+    "function": "save_avatar",
+    "parameters": [
+      {
+        "name": "body",
+        "annotation": "AvatarConfig",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/AvatarEditor.jsx",
+      "frontend/src/pages/AvatarShop.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/avatar/items",
+    "role": "authenticated",
+    "source": "backend/routers/avatar.py",
+    "line": 189,
+    "function": "get_avatar_items",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "avatar_items",
+      "user_avatar_items",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/components/AvatarEditor.jsx",
+      "frontend/src/pages/AvatarShop.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/avatar/items/{item_id}/purchase",
+    "role": "authenticated",
+    "source": "backend/routers/avatar.py",
+    "line": 249,
+    "function": "purchase_avatar_item",
+    "parameters": [
+      {
+        "name": "item_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      400,
+      404
+    ],
+    "tables_directly_referenced": [
+      "avatar_items",
+      "point_transactions",
+      "user_avatar_items",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/AvatarEditor.jsx",
+      "frontend/src/pages/AvatarShop.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/calendar",
+    "role": "authenticated",
+    "source": "backend/routers/calendar.py",
+    "line": 30,
+    "function": "get_weekly_calendar",
+    "parameters": [
+      {
+        "name": "week_start",
+        "annotation": "date | None",
+        "default": "Query(None, description='ISO date for the Monday of the desired week (e.g. 2025-01-13)')"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      400
+    ],
+    "tables_directly_referenced": [
+      "chore_assignment_rules",
+      "chore_assignments",
+      "chores",
+      "users"
+    ],
+    "side_effects": [
+      "auto_generate_week_assignments"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/Layout.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/calendar/trade",
+    "role": "authenticated",
+    "source": "backend/routers/calendar.py",
+    "line": 206,
+    "function": "propose_trade",
+    "parameters": [
+      {
+        "name": "data",
+        "annotation": "TradeRequest",
+        "default": null
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      400,
+      403,
+      404
+    ],
+    "tables_directly_referenced": [
+      "chore_assignments",
+      "notifications",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager",
+      "Notification"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/Layout.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/calendar/trade/{notification_id}/accept",
+    "role": "authenticated",
+    "source": "backend/routers/calendar.py",
+    "line": 271,
+    "function": "accept_trade",
+    "parameters": [
+      {
+        "name": "notification_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      400
+    ],
+    "tables_directly_referenced": [
+      "notifications",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager",
+      "Notification"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/Layout.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/calendar/trade/{notification_id}/deny",
+    "role": "authenticated",
+    "source": "backend/routers/calendar.py",
+    "line": 334,
+    "function": "deny_trade",
+    "parameters": [
+      {
+        "name": "notification_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "notifications",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager",
+      "Notification"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/Layout.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/calendar/assignments/{assignment_id}",
+    "role": "parent",
+    "source": "backend/routers/calendar.py",
+    "line": 379,
+    "function": "remove_assignment",
+    "parameters": [
+      {
+        "name": "assignment_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "all_future",
+        "annotation": "bool",
+        "default": "Query(False, description='Also remove all future pending instances of this chore for the same kid')"
+      },
+      {
+        "name": "parent",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "inline return",
+    "status": 204,
+    "errors": [
+      400,
+      404
+    ],
+    "tables_directly_referenced": [
+      "chore_assignments",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/Layout.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/chores/categories",
+    "role": "authenticated",
+    "source": "backend/routers/chores.py",
+    "line": 125,
+    "function": "list_categories",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "list[CategoryResponse]",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "chore_categories",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/chores/categories",
+    "role": "parent",
+    "source": "backend/routers/chores.py",
+    "line": 134,
+    "function": "create_category",
+    "parameters": [
+      {
+        "name": "body",
+        "annotation": "CategoryCreate",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "CategoryResponse",
+    "status": 201,
+    "errors": [],
+    "tables_directly_referenced": [
+      "chore_categories",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/api/chores/categories/{category_id}",
+    "role": "parent",
+    "source": "backend/routers/chores.py",
+    "line": 150,
+    "function": "update_category",
+    "parameters": [
+      {
+        "name": "category_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "body",
+        "annotation": "CategoryCreate",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "CategoryResponse",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "chore_categories",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/chores/categories/{category_id}",
+    "role": "parent",
+    "source": "backend/routers/chores.py",
+    "line": 173,
+    "function": "delete_category",
+    "parameters": [
+      {
+        "name": "category_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "inline return",
+    "status": 204,
+    "errors": [
+      400,
+      404
+    ],
+    "tables_directly_referenced": [
+      "chore_categories",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/chores",
+    "role": "authenticated",
+    "source": "backend/routers/chores.py",
+    "line": 198,
+    "function": "list_chores",
+    "parameters": [
+      {
+        "name": "view",
+        "annotation": "str | None",
+        "default": "Query(None, description='library | active')"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "chore_assignment_rules",
+      "chore_assignments",
+      "chores",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/chores",
+    "role": "parent",
+    "source": "backend/routers/chores.py",
+    "line": 283,
+    "function": "create_chore",
+    "parameters": [
+      {
+        "name": "body",
+        "annotation": "ChoreCreate",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "ChoreResponse",
+    "status": 201,
+    "errors": [
+      400,
+      404
+    ],
+    "tables_directly_referenced": [
+      "chore_assignments",
+      "chore_categories",
+      "chores",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/chores/cleanup-all-stale",
+    "role": "parent",
+    "source": "backend/routers/chores.py",
+    "line": 324,
+    "function": "cleanup_all_stale",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "chore_assignments",
+      "chore_exclusions",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/chores/{chore_id}",
+    "role": "authenticated",
+    "source": "backend/routers/chores.py",
+    "line": 363,
+    "function": "get_chore",
+    "parameters": [
+      {
+        "name": "chore_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "ChoreResponse",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/api/chores/{chore_id}",
+    "role": "parent",
+    "source": "backend/routers/chores.py",
+    "line": 373,
+    "function": "update_chore",
+    "parameters": [
+      {
+        "name": "chore_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "body",
+        "annotation": "ChoreUpdate",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "ChoreResponse",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "chore_assignments",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/chores/{chore_id}",
+    "role": "parent",
+    "source": "backend/routers/chores.py",
+    "line": 425,
+    "function": "delete_chore",
+    "parameters": [
+      {
+        "name": "chore_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "inline return",
+    "status": 204,
+    "errors": [],
+    "tables_directly_referenced": [
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/chores/templates",
+    "role": "authenticated",
+    "source": "backend/routers/chores.py",
+    "line": 443,
+    "function": "list_templates",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "list[QuestTemplateResponse]",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "quest_templates",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/chores/{chore_id}/rules",
+    "role": "parent",
+    "source": "backend/routers/chores.py",
+    "line": 456,
+    "function": "get_assignment_rules",
+    "parameters": [
+      {
+        "name": "chore_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "list[AssignmentRuleResponse]",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "chore_assignment_rules",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/chores/{chore_id}/rotation",
+    "role": "parent",
+    "source": "backend/routers/chores.py",
+    "line": 470,
+    "function": "get_chore_rotation",
+    "parameters": [
+      {
+        "name": "chore_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "chore_rotations",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/chores/{chore_id}/assign",
+    "role": "parent",
+    "source": "backend/routers/chores.py",
+    "line": 485,
+    "function": "assign_chore",
+    "parameters": [
+      {
+        "name": "chore_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "body",
+        "annotation": "ChoreAssignRequest",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "inline return",
+    "status": 201,
+    "errors": [
+      400
+    ],
+    "tables_directly_referenced": [
+      "chore_assignment_rules",
+      "chore_assignments",
+      "chore_exclusions",
+      "chore_rotations",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/chores/{chore_id}/debug",
+    "role": "parent",
+    "source": "backend/routers/chores.py",
+    "line": 700,
+    "function": "debug_chore",
+    "parameters": [
+      {
+        "name": "chore_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "chore_assignment_rules",
+      "chore_assignments",
+      "chore_exclusions",
+      "chore_rotations",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/api/chores/rules/{rule_id}",
+    "role": "parent",
+    "source": "backend/routers/chores.py",
+    "line": 789,
+    "function": "update_assignment_rule",
+    "parameters": [
+      {
+        "name": "rule_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "body",
+        "annotation": "AssignmentRuleUpdate",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "AssignmentRuleResponse",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "chore_assignment_rules",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/chores/rules/{rule_id}",
+    "role": "parent",
+    "source": "backend/routers/chores.py",
+    "line": 815,
+    "function": "delete_assignment_rule",
+    "parameters": [
+      {
+        "name": "rule_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "inline return",
+    "status": 204,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "chore_assignment_rules",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/chores/{chore_id}/complete",
+    "role": "authenticated",
+    "source": "backend/routers/chores.py",
+    "line": 838,
+    "function": "complete_chore",
+    "parameters": [
+      {
+        "name": "chore_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "file",
+        "annotation": "UploadFile | None",
+        "default": "File(None)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "AssignmentResponse",
+    "status": 200,
+    "errors": [
+      400,
+      404
+    ],
+    "tables_directly_referenced": [
+      "chore_assignment_rules",
+      "chore_assignments",
+      "notifications",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager",
+      "Notification"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/chores/{chore_id}/verify",
+    "role": "parent",
+    "source": "backend/routers/chores.py",
+    "line": 949,
+    "function": "verify_chore",
+    "parameters": [
+      {
+        "name": "chore_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "AssignmentResponse",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "chore_assignment_rules",
+      "chore_assignments",
+      "notifications",
+      "point_transactions",
+      "seasonal_events",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager",
+      "Notification",
+      "check_achievements",
+      "award_pet_xp_db",
+      "try_quest_drop"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/chores/{chore_id}/uncomplete",
+    "role": "parent",
+    "source": "backend/routers/chores.py",
+    "line": 1143,
+    "function": "uncomplete_chore",
+    "parameters": [
+      {
+        "name": "chore_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "AssignmentResponse",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "chore_assignments",
+      "point_transactions",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/chores/{chore_id}/skip",
+    "role": "parent",
+    "source": "backend/routers/chores.py",
+    "line": 1227,
+    "function": "skip_chore",
+    "parameters": [
+      {
+        "name": "chore_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "AssignmentResponse",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "chore_assignments",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/chores/assignments/{assignment_id}/feedback",
+    "role": "parent",
+    "source": "backend/routers/chores.py",
+    "line": 1260,
+    "function": "add_quest_feedback",
+    "parameters": [
+      {
+        "name": "assignment_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "body",
+        "annotation": "QuestFeedbackRequest",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "AssignmentResponse",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "chore_assignments",
+      "notifications",
+      "users"
+    ],
+    "side_effects": [
+      "Notification"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/QuestAssignModal.jsx",
+      "frontend/src/components/QuestCreateModal.jsx",
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/emotes",
+    "role": "authenticated",
+    "source": "backend/routers/emotes.py",
+    "line": 21,
+    "function": "send_emote",
+    "parameters": [
+      {
+        "name": "body",
+        "annotation": "EmoteRequest",
+        "default": null
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      400
+    ],
+    "tables_directly_referenced": [
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/EmoteBar.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/events",
+    "role": "authenticated",
+    "source": "backend/routers/events.py",
+    "line": 32,
+    "function": "list_events",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "_user",
+        "annotation": null,
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "list[EventResponse]",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "seasonal_events"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/Events.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/events",
+    "role": "parent",
+    "source": "backend/routers/events.py",
+    "line": 44,
+    "function": "create_event",
+    "parameters": [
+      {
+        "name": "body",
+        "annotation": "EventCreate",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "parent",
+        "annotation": null,
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "EventResponse",
+    "status": 201,
+    "errors": [
+      400
+    ],
+    "tables_directly_referenced": [
+      "notifications",
+      "seasonal_events",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager",
+      "Notification"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Events.jsx"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/api/events/{event_id}",
+    "role": "parent",
+    "source": "backend/routers/events.py",
+    "line": 88,
+    "function": "update_event",
+    "parameters": [
+      {
+        "name": "event_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "body",
+        "annotation": "EventUpdate",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "_parent",
+        "annotation": null,
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "EventResponse",
+    "status": 200,
+    "errors": [
+      400,
+      404
+    ],
+    "tables_directly_referenced": [
+      "seasonal_events"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Events.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/events/{event_id}/end",
+    "role": "parent",
+    "source": "backend/routers/events.py",
+    "line": 123,
+    "function": "end_event",
+    "parameters": [
+      {
+        "name": "event_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "_parent",
+        "annotation": null,
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "EventResponse",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "seasonal_events"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Events.jsx"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/events/{event_id}",
+    "role": "parent",
+    "source": "backend/routers/events.py",
+    "line": 143,
+    "function": "delete_event",
+    "parameters": [
+      {
+        "name": "event_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "_parent",
+        "annotation": null,
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "seasonal_events"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Events.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/notifications",
+    "role": "authenticated",
+    "source": "backend/routers/notifications.py",
+    "line": 15,
+    "function": "list_notifications",
+    "parameters": [
+      {
+        "name": "unread_only",
+        "annotation": "bool",
+        "default": "Query(False)"
+      },
+      {
+        "name": "limit",
+        "annotation": "int",
+        "default": "Query(20, ge=1, le=100)"
+      },
+      {
+        "name": "offset",
+        "annotation": "int",
+        "default": "Query(0, ge=0)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": null,
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "list[NotificationResponse]",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "notifications"
+    ],
+    "side_effects": [
+      "Notification"
+    ],
+    "callers_in_domain": [
+      "frontend/src/hooks/useNotifications.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/notifications/unread-count",
+    "role": "authenticated",
+    "source": "backend/routers/notifications.py",
+    "line": 37,
+    "function": "unread_count",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": null,
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "notifications"
+    ],
+    "side_effects": [
+      "Notification"
+    ],
+    "callers_in_domain": [
+      "frontend/src/hooks/useNotifications.js"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/notifications/{notification_id}/read",
+    "role": "authenticated",
+    "source": "backend/routers/notifications.py",
+    "line": 53,
+    "function": "mark_read",
+    "parameters": [
+      {
+        "name": "notification_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": null,
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "NotificationResponse",
+    "status": 200,
+    "errors": [
+      403,
+      404
+    ],
+    "tables_directly_referenced": [
+      "notifications"
+    ],
+    "side_effects": [
+      "Notification"
+    ],
+    "callers_in_domain": [
+      "frontend/src/hooks/useNotifications.js"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/notifications/read-all",
+    "role": "authenticated",
+    "source": "backend/routers/notifications.py",
+    "line": 78,
+    "function": "mark_all_read",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": null,
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "notifications"
+    ],
+    "side_effects": [
+      "Notification"
+    ],
+    "callers_in_domain": [
+      "frontend/src/hooks/useNotifications.js"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/pets/interact",
+    "role": "authenticated",
+    "source": "backend/routers/pets.py",
+    "line": 28,
+    "function": "pet_interact",
+    "parameters": [
+      {
+        "name": "body",
+        "annotation": "PetInteractionRequest",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      400
+    ],
+    "tables_directly_referenced": [
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/KidDashboard.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/points/{user_id}",
+    "role": "authenticated",
+    "source": "backend/routers/points.py",
+    "line": 32,
+    "function": "get_user_points",
+    "parameters": [
+      {
+        "name": "user_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "limit",
+        "annotation": "int",
+        "default": "Query(50, ge=1, le=200)"
+      },
+      {
+        "name": "offset",
+        "annotation": "int",
+        "default": "Query(0, ge=0)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "dict",
+    "status": 200,
+    "errors": [
+      403,
+      404
+    ],
+    "tables_directly_referenced": [
+      "point_transactions",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/points/{user_id}/bonus",
+    "role": "parent",
+    "source": "backend/routers/points.py",
+    "line": 72,
+    "function": "award_bonus",
+    "parameters": [
+      {
+        "name": "user_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "body",
+        "annotation": "BonusRequest",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "PointTransactionResponse",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "notifications",
+      "point_transactions",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager",
+      "Notification",
+      "check_achievements",
+      "award_pet_xp_db"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/points/adjust/{user_id}",
+    "role": "admin",
+    "source": "backend/routers/points.py",
+    "line": 139,
+    "function": "adjust_points",
+    "parameters": [
+      {
+        "name": "user_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "body",
+        "annotation": "AdjustRequest",
+        "default": null
+      },
+      {
+        "name": "request",
+        "annotation": "Request",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(require_admin)"
+      }
+    ],
+    "response": "PointTransactionResponse",
+    "status": 200,
+    "errors": [
+      400,
+      404
+    ],
+    "tables_directly_referenced": [
+      "audit_logs",
+      "point_transactions",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager",
+      "award_pet_xp_db"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/progress",
+    "role": "authenticated",
+    "source": "backend/routers/progress.py",
+    "line": 20,
+    "function": "get_progress",
+    "parameters": [
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "chore_assignments",
+      "point_transactions",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/components/ProgressCharts.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/push/vapid-public-key",
+    "role": "authenticated",
+    "source": "backend/routers/push.py",
+    "line": 21,
+    "function": "vapid_public_key",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": null,
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [],
+    "side_effects": [
+      "get_vapid_public_key"
+    ],
+    "callers_in_domain": [
+      "frontend/src/hooks/usePushNotifications.js",
+      "frontend/src/pages/Profile.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/push/subscribe",
+    "role": "authenticated",
+    "source": "backend/routers/push.py",
+    "line": 32,
+    "function": "subscribe",
+    "parameters": [
+      {
+        "name": "body",
+        "annotation": "PushSubscribeRequest",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": null,
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      400
+    ],
+    "tables_directly_referenced": [
+      "push_subscriptions"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/hooks/usePushNotifications.js",
+      "frontend/src/pages/Profile.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/push/unsubscribe",
+    "role": "authenticated",
+    "source": "backend/routers/push.py",
+    "line": 64,
+    "function": "unsubscribe",
+    "parameters": [
+      {
+        "name": "body",
+        "annotation": "PushSubscribeRequest",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": null,
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "push_subscriptions"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/hooks/usePushNotifications.js",
+      "frontend/src/pages/Profile.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/push/status",
+    "role": "authenticated",
+    "source": "backend/routers/push.py",
+    "line": 84,
+    "function": "push_status",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": null,
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "push_subscriptions"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/hooks/usePushNotifications.js",
+      "frontend/src/pages/Profile.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/push/test",
+    "role": "parent",
+    "source": "backend/routers/push.py",
+    "line": 98,
+    "function": "test_push",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": null,
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      400
+    ],
+    "tables_directly_referenced": [
+      "push_subscriptions"
+    ],
+    "side_effects": [
+      "send_push_to_user"
+    ],
+    "callers_in_domain": [
+      "frontend/src/hooks/usePushNotifications.js",
+      "frontend/src/pages/Profile.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/rewards/redemptions",
+    "role": "authenticated",
+    "source": "backend/routers/rewards.py",
+    "line": 38,
+    "function": "list_redemptions",
+    "parameters": [
+      {
+        "name": "status",
+        "annotation": "str | None",
+        "default": "Query(None)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "list[RedemptionResponse]",
+    "status": 200,
+    "errors": [
+      400
+    ],
+    "tables_directly_referenced": [
+      "reward_redemptions",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/Inventory.jsx",
+      "frontend/src/pages/Rewards.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/rewards/redemptions/{redemption_id}/approve",
+    "role": "parent",
+    "source": "backend/routers/rewards.py",
+    "line": 65,
+    "function": "approve_redemption",
+    "parameters": [
+      {
+        "name": "redemption_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "RedemptionResponse",
+    "status": 200,
+    "errors": [
+      400,
+      404
+    ],
+    "tables_directly_referenced": [
+      "notifications",
+      "reward_redemptions",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager",
+      "Notification"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Inventory.jsx",
+      "frontend/src/pages/Rewards.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/rewards/redemptions/{redemption_id}/deny",
+    "role": "parent",
+    "source": "backend/routers/rewards.py",
+    "line": 120,
+    "function": "deny_redemption",
+    "parameters": [
+      {
+        "name": "redemption_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "RedemptionResponse",
+    "status": 200,
+    "errors": [
+      400,
+      404
+    ],
+    "tables_directly_referenced": [
+      "notifications",
+      "point_transactions",
+      "reward_redemptions",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager",
+      "Notification"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Inventory.jsx",
+      "frontend/src/pages/Rewards.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/rewards/redemptions/{redemption_id}/fulfill",
+    "role": "parent",
+    "source": "backend/routers/rewards.py",
+    "line": 191,
+    "function": "fulfill_redemption",
+    "parameters": [
+      {
+        "name": "redemption_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "RedemptionResponse",
+    "status": 200,
+    "errors": [
+      400,
+      404
+    ],
+    "tables_directly_referenced": [
+      "notifications",
+      "reward_redemptions",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager",
+      "Notification"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Inventory.jsx",
+      "frontend/src/pages/Rewards.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/rewards",
+    "role": "authenticated",
+    "source": "backend/routers/rewards.py",
+    "line": 250,
+    "function": "list_rewards",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "list[RewardResponse]",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "rewards",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/Inventory.jsx",
+      "frontend/src/pages/Rewards.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/rewards",
+    "role": "parent",
+    "source": "backend/routers/rewards.py",
+    "line": 264,
+    "function": "create_reward",
+    "parameters": [
+      {
+        "name": "body",
+        "annotation": "RewardCreate",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "RewardResponse",
+    "status": 201,
+    "errors": [],
+    "tables_directly_referenced": [
+      "rewards",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Inventory.jsx",
+      "frontend/src/pages/Rewards.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/rewards/{reward_id}",
+    "role": "authenticated",
+    "source": "backend/routers/rewards.py",
+    "line": 290,
+    "function": "get_reward",
+    "parameters": [
+      {
+        "name": "reward_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "RewardResponse",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "rewards",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/Inventory.jsx",
+      "frontend/src/pages/Rewards.jsx"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/api/rewards/{reward_id}",
+    "role": "parent",
+    "source": "backend/routers/rewards.py",
+    "line": 304,
+    "function": "update_reward",
+    "parameters": [
+      {
+        "name": "reward_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "body",
+        "annotation": "RewardUpdate",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "RewardResponse",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "rewards",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Inventory.jsx",
+      "frontend/src/pages/Rewards.jsx"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/rewards/{reward_id}",
+    "role": "parent",
+    "source": "backend/routers/rewards.py",
+    "line": 330,
+    "function": "delete_reward",
+    "parameters": [
+      {
+        "name": "reward_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "inline return",
+    "status": 204,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "rewards",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Inventory.jsx",
+      "frontend/src/pages/Rewards.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/rewards/{reward_id}/redeem",
+    "role": "authenticated",
+    "source": "backend/routers/rewards.py",
+    "line": 349,
+    "function": "redeem_reward",
+    "parameters": [
+      {
+        "name": "reward_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "RedemptionResponse",
+    "status": 200,
+    "errors": [
+      400,
+      404
+    ],
+    "tables_directly_referenced": [
+      "notifications",
+      "point_transactions",
+      "reward_redemptions",
+      "rewards",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager",
+      "Notification",
+      "check_achievements"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Inventory.jsx",
+      "frontend/src/pages/Rewards.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/rotations",
+    "role": "parent",
+    "source": "backend/routers/rotations.py",
+    "line": 18,
+    "function": "list_rotations",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "_parent",
+        "annotation": null,
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "list[RotationResponse]",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "chore_rotations"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/ChoreDetail.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/rotations",
+    "role": "parent",
+    "source": "backend/routers/rotations.py",
+    "line": 30,
+    "function": "create_rotation",
+    "parameters": [
+      {
+        "name": "body",
+        "annotation": "RotationCreate",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "_parent",
+        "annotation": null,
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "RotationResponse",
+    "status": 201,
+    "errors": [
+      400,
+      409
+    ],
+    "tables_directly_referenced": [
+      "chore_rotations"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/ChoreDetail.jsx"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/api/rotations/{rotation_id}",
+    "role": "parent",
+    "source": "backend/routers/rotations.py",
+    "line": 62,
+    "function": "update_rotation",
+    "parameters": [
+      {
+        "name": "rotation_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "body",
+        "annotation": "RotationUpdate",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "_parent",
+        "annotation": null,
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "RotationResponse",
+    "status": 200,
+    "errors": [
+      400,
+      404
+    ],
+    "tables_directly_referenced": [
+      "chore_rotations"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/ChoreDetail.jsx"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/rotations/{rotation_id}",
+    "role": "parent",
+    "source": "backend/routers/rotations.py",
+    "line": 96,
+    "function": "delete_rotation",
+    "parameters": [
+      {
+        "name": "rotation_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "_parent",
+        "annotation": null,
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "chore_rotations"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/ChoreDetail.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/rotations/{rotation_id}/advance",
+    "role": "parent",
+    "source": "backend/routers/rotations.py",
+    "line": 117,
+    "function": "advance_rotation",
+    "parameters": [
+      {
+        "name": "rotation_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "_parent",
+        "annotation": null,
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "RotationResponse",
+    "status": 200,
+    "errors": [
+      400,
+      404
+    ],
+    "tables_directly_referenced": [
+      "chore_rotations"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/ChoreDetail.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/shoutouts",
+    "role": "authenticated",
+    "source": "backend/routers/shoutouts.py",
+    "line": 17,
+    "function": "list_shoutouts",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "list[ShoutoutResponse]",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "shoutouts",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/components/ShoutoutPanel.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/shoutouts",
+    "role": "authenticated",
+    "source": "backend/routers/shoutouts.py",
+    "line": 59,
+    "function": "create_shoutout",
+    "parameters": [
+      {
+        "name": "body",
+        "annotation": "ShoutoutCreate",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "ShoutoutResponse",
+    "status": 201,
+    "errors": [
+      400,
+      404,
+      429
+    ],
+    "tables_directly_referenced": [
+      "notifications",
+      "shoutouts",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager",
+      "Notification"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/ShoutoutPanel.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/spin/availability",
+    "role": "authenticated",
+    "source": "backend/routers/spin.py",
+    "line": 100,
+    "function": "check_availability",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "SpinAvailabilityResponse",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/components/SpinWheel.jsx",
+      "frontend/src/pages/KidDashboard.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/spin/spin",
+    "role": "authenticated",
+    "source": "backend/routers/spin.py",
+    "line": 111,
+    "function": "execute_spin",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "SpinResultResponse",
+    "status": 200,
+    "errors": [
+      400
+    ],
+    "tables_directly_referenced": [
+      "point_transactions",
+      "spin_results",
+      "users"
+    ],
+    "side_effects": [
+      "ws_manager",
+      "check_achievements",
+      "award_pet_xp_db"
+    ],
+    "callers_in_domain": [
+      "frontend/src/components/SpinWheel.jsx",
+      "frontend/src/pages/KidDashboard.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/stats/me",
+    "role": "authenticated",
+    "source": "backend/routers/stats.py",
+    "line": 69,
+    "function": "get_my_stats",
+    "parameters": [
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/Leaderboard.jsx",
+      "frontend/src/pages/ParentDashboard.jsx",
+      "frontend/src/pages/Party.jsx",
+      "frontend/src/pages/Profile.jsx",
+      "frontend/src/pages/Settings.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/stats/kids",
+    "role": "authenticated",
+    "source": "backend/routers/stats.py",
+    "line": 121,
+    "function": "list_kids",
+    "parameters": [
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/Leaderboard.jsx",
+      "frontend/src/pages/ParentDashboard.jsx",
+      "frontend/src/pages/Party.jsx",
+      "frontend/src/pages/Profile.jsx",
+      "frontend/src/pages/Settings.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/stats/party",
+    "role": "authenticated",
+    "source": "backend/routers/stats.py",
+    "line": 137,
+    "function": "get_party",
+    "parameters": [
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "chore_assignments",
+      "notifications",
+      "point_transactions",
+      "users"
+    ],
+    "side_effects": [
+      "Notification"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/Leaderboard.jsx",
+      "frontend/src/pages/ParentDashboard.jsx",
+      "frontend/src/pages/Party.jsx",
+      "frontend/src/pages/Profile.jsx",
+      "frontend/src/pages/Settings.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/stats/family/{kid_id}",
+    "role": "parent",
+    "source": "backend/routers/stats.py",
+    "line": 273,
+    "function": "get_kid_detail",
+    "parameters": [
+      {
+        "name": "kid_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "parent",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "chore_assignments",
+      "chores",
+      "users"
+    ],
+    "side_effects": [
+      "auto_generate_week_assignments"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/Leaderboard.jsx",
+      "frontend/src/pages/ParentDashboard.jsx",
+      "frontend/src/pages/Party.jsx",
+      "frontend/src/pages/Profile.jsx",
+      "frontend/src/pages/Settings.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/stats/family",
+    "role": "parent",
+    "source": "backend/routers/stats.py",
+    "line": 319,
+    "function": "get_family_stats",
+    "parameters": [
+      {
+        "name": "parent",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "users"
+    ],
+    "side_effects": [
+      "auto_generate_week_assignments"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/Leaderboard.jsx",
+      "frontend/src/pages/ParentDashboard.jsx",
+      "frontend/src/pages/Party.jsx",
+      "frontend/src/pages/Profile.jsx",
+      "frontend/src/pages/Settings.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/stats/leaderboard",
+    "role": "authenticated",
+    "source": "backend/routers/stats.py",
+    "line": 360,
+    "function": "get_leaderboard",
+    "parameters": [
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "chore_assignments",
+      "point_transactions",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/Leaderboard.jsx",
+      "frontend/src/pages/ParentDashboard.jsx",
+      "frontend/src/pages/Party.jsx",
+      "frontend/src/pages/Profile.jsx",
+      "frontend/src/pages/Settings.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/stats/achievements/all",
+    "role": "authenticated",
+    "source": "backend/routers/stats.py",
+    "line": 439,
+    "function": "get_all_achievements",
+    "parameters": [
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "achievements",
+      "user_achievements",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/Leaderboard.jsx",
+      "frontend/src/pages/ParentDashboard.jsx",
+      "frontend/src/pages/Party.jsx",
+      "frontend/src/pages/Profile.jsx",
+      "frontend/src/pages/Settings.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/stats/{user_id}",
+    "role": "parent",
+    "source": "backend/routers/stats.py",
+    "line": 480,
+    "function": "get_user_stats",
+    "parameters": [
+      {
+        "name": "user_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "parent",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/Leaderboard.jsx",
+      "frontend/src/pages/ParentDashboard.jsx",
+      "frontend/src/pages/Party.jsx",
+      "frontend/src/pages/Profile.jsx",
+      "frontend/src/pages/Settings.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/stats/history/{user_id}",
+    "role": "authenticated",
+    "source": "backend/routers/stats.py",
+    "line": 510,
+    "function": "get_completion_history",
+    "parameters": [
+      {
+        "name": "user_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      403,
+      404
+    ],
+    "tables_directly_referenced": [
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/Leaderboard.jsx",
+      "frontend/src/pages/ParentDashboard.jsx",
+      "frontend/src/pages/Party.jsx",
+      "frontend/src/pages/Profile.jsx",
+      "frontend/src/pages/Settings.jsx"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/api/stats/achievements/{achievement_id}",
+    "role": "parent",
+    "source": "backend/routers/stats.py",
+    "line": 538,
+    "function": "update_achievement",
+    "parameters": [
+      {
+        "name": "achievement_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "data",
+        "annotation": "AchievementUpdate",
+        "default": null
+      },
+      {
+        "name": "parent",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "achievements",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/Leaderboard.jsx",
+      "frontend/src/pages/ParentDashboard.jsx",
+      "frontend/src/pages/Party.jsx",
+      "frontend/src/pages/Profile.jsx",
+      "frontend/src/pages/Settings.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/stats/achievements/{achievement_id}/badge",
+    "role": "authenticated",
+    "source": "backend/routers/stats.py",
+    "line": 667,
+    "function": "get_achievement_badge",
+    "parameters": [
+      {
+        "name": "achievement_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "current_user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      403,
+      404
+    ],
+    "tables_directly_referenced": [
+      "achievements",
+      "user_achievements",
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/Calendar.jsx",
+      "frontend/src/pages/ChoreDetail.jsx",
+      "frontend/src/pages/Chores.jsx",
+      "frontend/src/pages/KidDashboard.jsx",
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/Leaderboard.jsx",
+      "frontend/src/pages/ParentDashboard.jsx",
+      "frontend/src/pages/Party.jsx",
+      "frontend/src/pages/Profile.jsx",
+      "frontend/src/pages/Settings.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/uploads",
+    "role": "authenticated",
+    "source": "backend/routers/uploads.py",
+    "line": 24,
+    "function": "upload_file",
+    "parameters": [
+      {
+        "name": "file",
+        "annotation": "UploadFile",
+        "default": "File(...)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      400
+    ],
+    "tables_directly_referenced": [
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/uploads/{filename}",
+    "role": "public",
+    "source": "backend/routers/uploads.py",
+    "line": 51,
+    "function": "get_upload",
+    "parameters": [
+      {
+        "name": "filename",
+        "annotation": "str",
+        "default": null
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/uploads/{filename}",
+    "role": "parent",
+    "source": "backend/routers/uploads.py",
+    "line": 60,
+    "function": "delete_upload",
+    "parameters": [
+      {
+        "name": "filename",
+        "annotation": "str",
+        "default": null
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "users"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/KidQuests.jsx",
+      "frontend/src/pages/ParentDashboard.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/vacation",
+    "role": "parent",
+    "source": "backend/routers/vacation.py",
+    "line": 16,
+    "function": "list_vacations",
+    "parameters": [
+      {
+        "name": "parent",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "list[VacationResponse]",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "users",
+      "vacation_periods"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/components/VacationSettings.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/vacation",
+    "role": "parent",
+    "source": "backend/routers/vacation.py",
+    "line": 30,
+    "function": "create_vacation",
+    "parameters": [
+      {
+        "name": "body",
+        "annotation": "VacationCreate",
+        "default": null
+      },
+      {
+        "name": "parent",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "VacationResponse",
+    "status": 201,
+    "errors": [
+      400
+    ],
+    "tables_directly_referenced": [
+      "users",
+      "vacation_periods"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/components/VacationSettings.jsx"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/vacation/{vacation_id}",
+    "role": "parent",
+    "source": "backend/routers/vacation.py",
+    "line": 53,
+    "function": "cancel_vacation",
+    "parameters": [
+      {
+        "name": "vacation_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "parent",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      }
+    ],
+    "response": "inline return",
+    "status": 204,
+    "errors": [
+      404
+    ],
+    "tables_directly_referenced": [
+      "users",
+      "vacation_periods"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/components/VacationSettings.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/wishlist",
+    "role": "authenticated",
+    "source": "backend/routers/wishlist.py",
+    "line": 25,
+    "function": "list_wishlist",
+    "parameters": [
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "list[WishlistResponse]",
+    "status": 200,
+    "errors": [],
+    "tables_directly_referenced": [
+      "users",
+      "wishlist_items"
+    ],
+    "side_effects": [],
+    "callers_in_domain": [
+      "frontend/src/pages/Wishlist.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/wishlist",
+    "role": "authenticated",
+    "source": "backend/routers/wishlist.py",
+    "line": 53,
+    "function": "add_wishlist_item",
+    "parameters": [
+      {
+        "name": "body",
+        "annotation": "WishlistCreate",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "WishlistResponse",
+    "status": 201,
+    "errors": [],
+    "tables_directly_referenced": [
+      "users",
+      "wishlist_items"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Wishlist.jsx"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/api/wishlist/{item_id}",
+    "role": "authenticated",
+    "source": "backend/routers/wishlist.py",
+    "line": 75,
+    "function": "update_wishlist_item",
+    "parameters": [
+      {
+        "name": "item_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "body",
+        "annotation": "WishlistUpdate",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "WishlistResponse",
+    "status": 200,
+    "errors": [
+      403,
+      404
+    ],
+    "tables_directly_referenced": [
+      "users",
+      "wishlist_items"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Wishlist.jsx"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/wishlist/{item_id}",
+    "role": "authenticated",
+    "source": "backend/routers/wishlist.py",
+    "line": 108,
+    "function": "delete_wishlist_item",
+    "parameters": [
+      {
+        "name": "item_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "user",
+        "annotation": "User",
+        "default": "Depends(get_current_user)"
+      }
+    ],
+    "response": "inline return",
+    "status": 200,
+    "errors": [
+      403,
+      404
+    ],
+    "tables_directly_referenced": [
+      "users",
+      "wishlist_items"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Wishlist.jsx"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/wishlist/{item_id}/convert",
+    "role": "parent",
+    "source": "backend/routers/wishlist.py",
+    "line": 133,
+    "function": "convert_to_reward",
+    "parameters": [
+      {
+        "name": "item_id",
+        "annotation": "int",
+        "default": null
+      },
+      {
+        "name": "body",
+        "annotation": "WishlistConvertRequest",
+        "default": null
+      },
+      {
+        "name": "db",
+        "annotation": "AsyncSession",
+        "default": "Depends(get_db)"
+      },
+      {
+        "name": "parent",
+        "annotation": "User",
+        "default": "Depends(require_parent)"
+      }
+    ],
+    "response": "RewardResponse",
+    "status": 200,
+    "errors": [
+      400,
+      404
+    ],
+    "tables_directly_referenced": [
+      "rewards",
+      "users",
+      "wishlist_items"
+    ],
+    "side_effects": [
+      "ws_manager"
+    ],
+    "callers_in_domain": [
+      "frontend/src/pages/Wishlist.jsx"
+    ]
+  }
+]

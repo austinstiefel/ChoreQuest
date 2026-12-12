@@ -1,3 +1,5 @@
+> Historical migration evidence. Paths/commands describe that phase. Current runtime/deployment instructions: [root README](../README.md); [Phase 8B](PHASE8B.md).
+
 # Phase 6 — deployment verification and recovery handoff
 
 This work was performed on `node-js-conversion`, starting at the exact requested

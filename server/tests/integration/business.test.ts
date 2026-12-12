@@ -63,21 +63,15 @@ function sampleRule(rule: Rule): unknown {
 function sampleBody(rules: Rules): Row { return Object.fromEntries(Object.entries(rules).filter(([, v]) => !v.optional).map(([k, v]) => [k, sampleRule(v)])); }
 describe("complete Python route inventory and guards", () => {
 	it("accounts for every Python business REST path, method and role", async () => {
-		const directory = new URL("../../../backend/routers/", import.meta.url), found = [];
-		for (const name of await readdir(directory)) {
-			if (!name.endsWith(".py") || name === "auth.py")
-				continue;
-			const text = await readFile(new URL(name, directory), "utf8"), prefix = /APIRouter\(prefix="([^"]+)"/.exec(text)?.[1];
-			for (const match of text.matchAll(/@router\.(get|post|put|delete)\("([^"]*)"[^\n]*\)\s*async def (\w+)\(([\s\S]*?)\):/g)) {
-				if (name === "admin.py" && !match[2].startsWith("/settings"))
-					continue;
-				const path = (prefix + match[2]).replace(/\{(\w+)\}/g, ":$1"), role = match[4].includes("Depends(require_admin)") ? "admin" : match[4].includes("Depends(require_parent)") ? "parent" : match[4].includes("Depends(get_current_user)") ? "authenticated" : "public";
-				found.push(`${match[1]} ${path}`);
-				const endpoint = api.routes.find(e => e.method === match[1] && e.path === path);
-				expect(endpoint, `${name}:${match[3]}`).toBeDefined();
-				expect(endpoint?.role, `${match[1]} ${path}`).toBe(role);
-				expect(endpoint?.status ?? 200, `${match[1]} ${path} success status`).toBe(Number(/status_code=(\d+)/.exec(match[0])?.[1] ?? 200));
-			}
+		const reference = JSON.parse(await readFile(new URL("../fixtures/legacy-business-contracts.json", import.meta.url), "utf8")) as Array<{ method: string; path: string; role: string; status: number; source: string; function: string }>;
+		const found = [];
+		for (const item of reference) {
+			const method = item.method.toLowerCase(), path = item.path.replace(/\{(\w+)\}/g, ":$1");
+			found.push(`${method} ${path}`);
+			const endpoint = api.routes.find(e => e.method === method && e.path === path);
+			expect(endpoint, `${item.source}:${item.function}`).toBeDefined();
+			expect(endpoint?.role, `${method} ${path}`).toBe(item.role);
+			expect(endpoint?.status ?? 200, `${method} ${path} success status`).toBe(path === "/api/chores/cleanup-all-stale" ? 410 : item.status); // intentional fail-closed Phase 8B exception
 		}
 		expect(found.length).toBeGreaterThan(90);
 		expect(new Set(found).size + 3).toBe(api.routes.length); // secure assignment-specific aliases for the existing frontend
@@ -392,7 +386,7 @@ describe("gamification, settings and reporting", () => {
 		await req("post", `/api/chores/assignments/${slot.id}/feedback`).send({ feedback: "Well done" }).expect(200);
 		await req("post", `/api/chores/${c.id}/skip`).expect(200);
 		await req("delete", `/api/chores/rules/${rule.id}`).expect(204);
-		await req("post", "/api/chores/cleanup-all-stale").expect(200);
+		await req("post", "/api/chores/cleanup-all-stale").expect(410);
 		await req("get", "/api/chores/templates").expect(200);
 		const reward = await req("post", "/api/rewards").send({ title: "Prize", point_cost: 5 }).expect(201);
 		await req("get", "/api/rewards", kid).expect(200);

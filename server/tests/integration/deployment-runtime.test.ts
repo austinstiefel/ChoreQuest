@@ -97,10 +97,10 @@ it("provisions explicitly, exercises the compiled runtime, restarts and restores
   // Reference SQLAlchemy must still read the restored state (including timestamps).
   await execute(pythonExecutable, ["-B", "-c", [
     "import sys", "from sqlalchemy import create_engine,select", "from sqlalchemy.orm import Session",
-    "from backend.models import User,Chore,ChoreAssignment,Reward,RewardRedemption,Notification,PointTransaction",
+    "from legacy_python.models import User,Chore,ChoreAssignment,Reward,RewardRedemption,Notification,PointTransaction",
     "with Session(create_engine('sqlite:///'+sys.argv[1])) as db:",
     " for model in (User,Chore,ChoreAssignment,Reward,RewardRedemption,Notification,PointTransaction): assert db.scalars(select(model)).all()",
-  ].join("\n"), resolve(restored, "chorequest.db")], { cwd: restored, env: { ...process.env, PYTHONPATH: resolve(root, ".."), SECRET_KEY: "phase-six-python-restore-fixture-only" } });
+  ].join("\n"), resolve(restored, "chorequest.db")], { cwd: restored, env: { ...process.env, PYTHONPATH: resolve(root, "tests/fixtures"), SECRET_KEY: "phase-six-python-restore-fixture-only" } });
   expect(await readFile(resolve(restored, "configuration.env"), "utf8")).toContain("synthetic-recovery-fixture-only");
   expect(first.logs() + second.logs() + recovered.logs()).not.toContain(password);
   if (process.platform !== "win32") {

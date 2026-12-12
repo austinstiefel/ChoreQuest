@@ -84,8 +84,6 @@ export default function Calendar() {
   const [tradeError, setTradeError] = useState('');
   const [removingId, setRemovingId] = useState(null);
   const [removeTarget, setRemoveTarget] = useState(null);
-  const [cleaning, setCleaning] = useState(false);
-  const [cleanMsg, setCleanMsg] = useState('');
 
   const fetchCalendar = useCallback(async () => {
     setLoading(true);
@@ -193,20 +191,6 @@ export default function Calendar() {
     }
   };
 
-  const cleanupStale = async () => {
-    setCleaning(true);
-    setCleanMsg('');
-    try {
-      const data = await api('/api/chores/cleanup-all-stale', { method: 'POST' });
-      setCleanMsg(data.message || 'Cleanup complete');
-      fetchCalendar();
-    } catch (err) {
-      setError(err.message || 'Cleanup failed');
-    } finally {
-      setCleaning(false);
-    }
-  };
-
   const endDate = addDays(startDate, 6);
   const today = serverToday;
   const isAtToday = startDate === today;
@@ -253,30 +237,9 @@ export default function Calendar() {
             </button>
           )}
 
-          {!isKid && (
-            <button
-              onClick={cleanupStale}
-              disabled={cleaning}
-              className="game-btn game-btn-red flex items-center gap-1"
-              title="Remove all overdue pending quests and reset exclusions"
-            >
-              {cleaning ? (
-                <Loader2 size={14} className="animate-spin" />
-              ) : (
-                <Trash2 size={14} />
-              )}
-              Clean Up
-            </button>
-          )}
+
         </div>
       </div>
-
-      {/* Cleanup success message */}
-      {cleanMsg && (
-        <div className="mb-4 p-3 rounded-md border border-emerald/30 bg-emerald/10 text-emerald text-sm text-center">
-          {cleanMsg}
-        </div>
-      )}
 
       {/* Error */}
       {error && (

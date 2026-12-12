@@ -1,0 +1,11 @@
+# Opt-in routing preparation only; never included by staging or default production.
+# Use the unique alias as upstream; never generic app or the old chorequest identity.
+services:
+  app:
+    networks:
+      proxy:
+        aliases: [chorequest-node-production-app]
+networks:
+  proxy:
+    external: true
+    name: proxy

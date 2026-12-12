@@ -3,6 +3,7 @@ import { spawn, execFile, type ChildProcess } from "node:child_process";
 import { promisify } from "node:util";
 import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { afterEach, expect, it } from "vitest";
 import { disposableDatabase } from "../helpers/sqlite.js";
 const run = promisify(execFile);
@@ -73,7 +74,7 @@ it("starts the production runtime on an empty disposable DB and completes a real
 			"import sys,json",
 			"from sqlalchemy import create_engine,select",
 			"from sqlalchemy.orm import Session",
-			"from backend.models import Chore,ChoreAssignment,Reward,RewardRedemption,User,PointTransaction,Notification,Achievement",
+			"from legacy_python.models import Chore,ChoreAssignment,Reward,RewardRedemption,User,PointTransaction,Notification,Achievement",
 			"engine=create_engine('sqlite:///'+sys.argv[1])",
 			"with Session(engine) as session:",
 			" for model in (Chore,ChoreAssignment,Reward,RewardRedemption,User,PointTransaction,Notification,Achievement):",
@@ -81,7 +82,7 @@ it("starts the production runtime on an empty disposable DB and completes a real
 			"  assert rows,model.__name__",
 			" print(json.dumps({'created_at':session.scalar(select(Chore).where(Chore.title=='Synthetic startup chore')).created_at.isoformat()}))",
 			"print('SQLAlchemy business rows readable')",
-		].join("\n"), db.databasePath], { cwd: db.directory, windowsHide: true, env: { ...process.env, PYTHONPATH: root, SECRET_KEY: "phase-four-python-compatibility-fixture", DATABASE_URL: `sqlite+aiosqlite:///${db.databasePath.replaceAll("\\", "/")}` } });
+		].join("\n"), db.databasePath], { cwd: db.directory, windowsHide: true, env: { ...process.env, PYTHONPATH: resolve(root, "server/tests/fixtures"), SECRET_KEY: "phase-four-python-compatibility-fixture", DATABASE_URL: `sqlite+aiosqlite:///${db.databasePath.replaceAll("\\", "/")}` } });
 	expect(result.stdout).toContain("SQLAlchemy business rows readable");
 	expect(JSON.parse(result.stdout.split(/\r?\n/)[0]).created_at).toBe(chore.created_at);
 }, 30000);

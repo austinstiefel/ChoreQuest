@@ -37,7 +37,7 @@ Use the exact same-host or separate-VM operator procedure in
 From repository root:
 
 ```bash
-docker build -f server/Dockerfile.node -t chorequest-node-staging:phase6 .
+docker build -f Dockerfile -t chorequest-node-staging:phase6 .
 cd server
 pnpm install --frozen-lockfile
 node scripts/docker-smoke.mjs

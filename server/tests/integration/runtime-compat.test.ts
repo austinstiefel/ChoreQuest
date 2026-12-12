@@ -44,9 +44,11 @@ it("matches actual Python daily rotation/generation and stale-streak maintenance
 	const script = [
 		"import asyncio,datetime,sys",
 		"assert 'chorequest-auth-' in sys.argv[1]",
-		"from backend.database import async_session",
-		"import backend.services.assignment_generator as generator",
-		"from backend.main import reset_stale_streaks",
+		"from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker",
+		"engine=create_async_engine('sqlite+aiosqlite:///'+sys.argv[1])",
+		"async_session=async_sessionmaker(engine,expire_on_commit=False)",
+		"import legacy_python.maintenance as generator",
+		"from legacy_python.maintenance import reset_stale_streaks",
 		"class FixedDateTime(datetime.datetime):",
 		" @classmethod",
 		" def now(cls,tz=None): return cls(2026,3,9,12,tzinfo=datetime.timezone.utc)",
@@ -59,7 +61,7 @@ it("matches actual Python daily rotation/generation and stale-streak maintenance
 		"asyncio.run(main())",
 		"print('Actual Python maintenance passed')",
 	].join("\n");
-	const output = await run(python, ["-B", "-c", script, reference.databasePath], { cwd: reference.directory, windowsHide: true, timeout: 20000, env: { ...process.env, PYTHONPATH: root, SECRET_KEY: "python-maintenance-fixture-only", DATABASE_URL: `sqlite+aiosqlite:///${reference.databasePath.replaceAll("\\", "/")}`, TZ: "UTC" } });
+	const output = await run(python, ["-B", "-c", script, reference.databasePath], { cwd: reference.directory, windowsHide: true, timeout: 20000, env: { ...process.env, PYTHONPATH: resolve(root, "server/tests/fixtures"), SECRET_KEY: "python-maintenance-fixture-only", DATABASE_URL: `sqlite+aiosqlite:///${reference.databasePath.replaceAll("\\", "/")}`, TZ: "UTC" } });
 	expect(output.stdout).toContain("Actual Python maintenance passed");
 	for (const table of ["chore_assignments", "chore_rotations", "users"] as const) {
 		const fields = table === "chore_assignments" ? ["chore_id", "user_id", "date", "status"] : table === "chore_rotations" ? ["chore_id", "current_index", "last_rotated"] : ["id", "points_balance", "total_points_earned", "current_streak", "last_streak_date", "streak_freezes_used"];

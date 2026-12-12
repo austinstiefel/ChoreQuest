@@ -1,28 +1,48 @@
-# Stage 1: Build frontend
-FROM node:20-alpine AS frontend-build
-WORKDIR /app/frontend
-COPY frontend/package.json frontend/package-lock.json* ./
-RUN npm install
+# Canonical Node.js application and explicit offline provisioner. Context: repository root.
+FROM node:22-bookworm-slim AS frontend-build
+WORKDIR /build/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
 COPY frontend/ ./
 RUN npm run build
 
-# Stage 2: Python runtime
-FROM python:3.12-slim
+FROM node:22-bookworm-slim AS server-build
+WORKDIR /build/server
+RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN corepack enable && corepack prepare pnpm@10.34.6 --activate
+COPY server/package.json server/pnpm-lock.yaml ./
+COPY server/prisma/ ./prisma/
+RUN pnpm install --frozen-lockfile && pnpm prisma:generate
+COPY server/tsconfig.json ./
+COPY server/src/ ./src/
+RUN pnpm build
+
+FROM server-build AS production-dependencies
+RUN pnpm prune --prod
+RUN node --input-type=module -e "import {PrismaClient} from '@prisma/client'; import bcrypt from 'bcrypt'; import sharp from 'sharp'; new PrismaClient({datasources:{db:{url:'file:/tmp/build-probe-only.db'}}}); await bcrypt.hash('build-probe-only',4); await sharp({create:{width:1,height:1,channels:3,background:'red'}}).png().toBuffer();"
+
+# Explicit provisioning tool, never the application entrypoint. Keep the full
+# CLI dependencies in a separate target; do not put a migration CLI in runtime.
+FROM node:22-bookworm-slim AS provisioner
+RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
+WORKDIR /app/server
+COPY --from=server-build --chown=node:node /build/server/ ./
+COPY --chown=node:node server/scripts/initialize-sqlite.mjs server/scripts/staging-init.mjs ./scripts/
+RUN mkdir -p /app/data && chown node:node /app/data
+USER node
+ENTRYPOINT ["node", "scripts/staging-init.mjs"]
+
+FROM node:22-bookworm-slim AS runtime
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates openssl tzdata && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
-
-RUN groupadd -g 1000 appuser && useradd -u 1000 -g appuser -m appuser
-
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY backend/ ./backend/
-COPY --from=frontend-build /app/frontend/dist ./static/
-
-# Create entrypoint inline (avoids COPY failures when build context is sparse)
-RUN printf '#!/bin/bash\nset -e\nDATA_DIR="/app/data"\nmkdir -p "$DATA_DIR/uploads"\nif su -s /bin/sh appuser -c "test -w $DATA_DIR" 2>/dev/null; then\n  echo "Running as appuser (UID 1000)"\n  exec su -s /bin/sh appuser -c "python -m uvicorn backend.main:app --host 0.0.0.0 --port 8122"\nelse\n  echo "WARNING: $DATA_DIR is not writable by appuser, running as root"\n  exec python -m uvicorn backend.main:app --host 0.0.0.0 --port 8122\nfi\n' > entrypoint.sh && chmod +x entrypoint.sh
-
-RUN mkdir -p /app/data && chown -R appuser:appuser /app
-
+COPY --from=production-dependencies --chown=node:node /build/server/node_modules ./server/node_modules/
+COPY --from=server-build --chown=node:node /build/server/dist ./server/dist/
+COPY --from=server-build --chown=node:node /build/server/prisma ./server/prisma/
+COPY --from=server-build --chown=node:node /build/server/package.json ./server/package.json
+COPY --from=frontend-build --chown=node:node /build/frontend/dist ./static/
+RUN mkdir -p /app/data/uploads && chown node:node /app/data /app/data/uploads
+USER node
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=8122 STATIC_DIR=/app/static UPLOAD_DIR=/app/data/uploads
 EXPOSE 8122
-
-ENTRYPOINT ["./entrypoint.sh"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s CMD node -e "fetch('http://127.0.0.1:8122/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+CMD ["node", "server/dist/server.js"]

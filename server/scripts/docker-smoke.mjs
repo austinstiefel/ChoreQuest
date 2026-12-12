@@ -13,7 +13,9 @@ const defaultExecute = promisify(execFile), root = fileURLToPath(new URL("../../
 
 // Injectable orchestration is tested without Docker or an application database.
 export async function runDockerSmoke({ execute = defaultExecute, workflow = exercise, restart = verifyRestart,
-  log = entry => console.log(JSON.stringify(entry)) } = {}) {
+  log = entry => console.log(JSON.stringify(entry)), deployment = process.env.CHOREQUEST_SMOKE_DEPLOYMENT || "staging" } = {}) {
+assert(["staging", "production"].includes(deployment), "Invalid smoke deployment");
+const production = deployment === "production", prefix = production ? "NODE" : "STAGING";
 const exec = execute, stage = (name, action) => smokeStage(name, action, log);
 const docker = process.env.CHOREQUEST_TEST_DOCKER || "docker";
 // Check BEFORE creating anything. Never launch a daemon or touch other projects.
@@ -26,10 +28,10 @@ const project = `chorequest-phase6-${randomBytes(6).toString("hex")}`, envFile =
 const overrideFile = resolve(directory, "compose.smoke.yml");
 const password = randomBytes(24).toString("hex");
 log({ stage: "fixture-project", project, status: "allocated" });
-const args = ["compose", "--project-name", project, "--env-file", envFile, "-f", resolve(root, "server/compose.staging.yml"), "-f", overrideFile];
+const args = ["compose", "--project-name", project, "--env-file", envFile, "-f", resolve(root, production ? "docker-compose.yml" : "server/compose.staging.yml"), "-f", overrideFile];
 // Shell variables override Compose env files. Never inherit an operator's real
 // staging credentials, port or configuration into this disposable test.
-const composeEnvironment = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith("STAGING_")));
+const composeEnvironment = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith("STAGING_") && !name.startsWith("NODE_")));
 async function compose(...command) {
   // Never stream resolved configuration, login responses or raw exception output.
   return exec(docker, [...args, ...command], { cwd: root, env: composeEnvironment, timeout: 900000, windowsHide: true, maxBuffer: 8 * 1024 * 1024 });
@@ -37,7 +39,7 @@ async function compose(...command) {
 let failure, cleanupFailure;
 try {
   await stage("fixture-configuration", async () => {
-    await writeFile(envFile, `STAGING_SECRET_KEY=${randomBytes(32).toString("hex")}\nSTAGING_ADMIN_PASSWORD=${password}\n`, { mode: 0o600, flag: "wx" });
+    await writeFile(envFile, `${prefix}_SECRET_KEY=${randomBytes(32).toString("hex")}\n${prefix}_ADMIN_PASSWORD=${password}\n${prefix}_COOKIE_SECURE=false\n${prefix}_VAPID_CONTACT=mailto:smoke@example.invalid\n`, { mode: 0o600, flag: "wx" });
     await writeFile(overrideFile, ephemeralPortOverride, { mode: 0o600, flag: "wx" });
   });
   await stage("build-runtime-image", () => compose("build", "app"));
@@ -60,6 +62,7 @@ try {
   const state = await stage("http-ws-workflow", () => workflow(base, password, progress));
   await stage("native-sqlite-wal-scheduler-checks", () => compose("exec", "-T", "-w", "/app/server", "app", "node", "--input-type=module", "-e", [
     "import assert from 'node:assert/strict';import bcrypt from 'bcrypt';import sharp from 'sharp';import {PrismaClient} from '@prisma/client';import {access} from 'node:fs/promises';",
+    "for(const dir of process.env.PATH.split(':'))for(const name of ['python','python3','uvicorn'])await assert.rejects(access(dir+'/'+name));await assert.rejects(access('/app/backend'));",
     "assert.notEqual(process.getuid(),0);assert(await bcrypt.compare('fixture',await bcrypt.hash('fixture',4)));",
     "await sharp({create:{width:2,height:2,channels:3,background:'red'}}).png().toBuffer();",
     "const db=new PrismaClient();assert.deepEqual(await db.$queryRawUnsafe('PRAGMA foreign_key_check'),[]);",
@@ -95,7 +98,7 @@ try {
   try { await stage("compose-cleanup", () => compose("down", "--volumes", "--remove-orphans", "--timeout", "75")); }
   catch (error) {
     cleanupFailure = error;
-    log({ stage: "compose-cleanup", project, manualCleanupFromRepositoryRoot: cleanupCommand(project) });
+    log({ stage: "compose-cleanup", project, manualCleanupFromRepositoryRoot: cleanupCommand(project, deployment) });
   }
   try { await stage("temporary-file-cleanup", () => rm(directory, { recursive: true, force: true })); }
   catch (error) { cleanupFailure ??= error; }

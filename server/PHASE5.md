@@ -1,3 +1,5 @@
+> Historical migration evidence. Paths/commands describe that phase. Current runtime/deployment instructions: [root README](../README.md); [Phase 8B](PHASE8B.md).
+
 # Phase 5 — integrated runtime handoff
 
 Branch: `node-js-conversion`. Python source, the running Python service and real

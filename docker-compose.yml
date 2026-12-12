@@ -1,30 +1,57 @@
+# Future Node production only. New project-owned volumes; never mounts ./data.
+# Explicit private --env-file and operator approval required; not a cutover command.
+name: chorequest-node-production
 services:
-    chorequest:
-        build: .
-        container_name: chorequest
-        restart: unless-stopped
-
-        environment:
-            - SECRET_KEY=${SECRET_KEY}
-            - TZ=${TZ}
-            - COOKIE_SECURE=true
-            - INITIAL_ADMIN_USERNAME=${INITIAL_ADMIN_USERNAME}
-            - INITIAL_ADMIN_PASSWORD=${INITIAL_ADMIN_PASSWORD}
-            - INITIAL_ADMIN_DISPLAY_NAME=${INITIAL_ADMIN_DISPLAY_NAME}
-
-        volumes:
-            - ./data:/app/data
-
-        networks:
-            - proxy
-
-        healthcheck:
-            test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8122/api/health')"]
-            interval: 30s
-            timeout: 10s
-            retries: 3
-            start_period: 15s
-
+  provision:
+    profiles: [tools]
+    image: chorequest-node-production-provision:phase8b
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: provisioner
+    environment:
+      DATABASE_URL: file:/app/data/chorequest.db
+    volumes:
+      - database:/app/data
+    network_mode: none
+  app:
+    image: chorequest-node-production:phase8b
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    environment:
+      DATABASE_URL: file:/app/data/chorequest.db
+      SECRET_KEY: ${NODE_SECRET_KEY:?Provide a private Node production signing key}
+      INITIAL_ADMIN_USERNAME: ${NODE_ADMIN_USERNAME:-Admin}
+      INITIAL_ADMIN_DISPLAY_NAME: ${NODE_ADMIN_DISPLAY_NAME:-Administrator}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${NODE_ACCESS_TOKEN_EXPIRE_MINUTES:-15}
+      REFRESH_TOKEN_EXPIRE_DAYS: ${NODE_REFRESH_TOKEN_EXPIRE_DAYS:-30}
+      INITIAL_ADMIN_PASSWORD: ${NODE_ADMIN_PASSWORD:-}
+      COOKIE_SECURE: ${NODE_COOKIE_SECURE:-true}
+      CORS_ORIGINS: ${NODE_CORS_ORIGINS:-}
+      TZ: ${NODE_TZ:-UTC}
+      DAILY_RESET_HOUR: ${NODE_RESET_HOUR:-0}
+      VAPID_CLAIM_EMAIL: ${NODE_VAPID_CONTACT:?Provide the production VAPID mailto contact}
+    ports:
+      - "127.0.0.1:${NODE_PORT:-8124}:8122"
+    volumes:
+      - database:/app/data
+      - uploads:/app/data/uploads
+    networks: [application]
+    init: true
+    stop_grace_period: 75s
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
 networks:
-    proxy:
-        external: true
+  # Project-scoped bridge supports loopback host publishing. Outbound traffic
+  # is possible; this is not an egress-blocked/internal network.
+  application:
+    driver: bridge
+volumes:
+  database:
+  uploads:

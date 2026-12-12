@@ -66,9 +66,8 @@ export function registerChores(api: BusinessRouter, uploads: UploadStorage) {
 			}
 			return choreView(store, c);
 		} });
-	api.add({ method: "post", path: "/api/chores/cleanup-all-stale", role: "parent", async run({ store }) {
-			const pending = await store.db.$executeRaw `DELETE FROM chore_assignments WHERE status = 'pending'`, exclusions = await store.db.$executeRaw `DELETE FROM chore_exclusions`;
-			return { message: `Cleaned up ${pending} pending assignments and ${exclusions} exclusions`, pending_removed: pending, exclusions_removed: exclusions };
+	api.add({ method: "post", path: "/api/chores/cleanup-all-stale", role: "parent", status: 410, async run() {
+			throw new BusinessError(410, "Bulk cleanup is disabled because it can erase future assignments and exclusions. Use explicit assignment management.");
 		} });
 	api.add({ method: "get", path: "/api/chores/:chore_id", role: "authenticated", async run({ store, id, user }) {
 		const chore = await activeChore(store, id("chore_id"));

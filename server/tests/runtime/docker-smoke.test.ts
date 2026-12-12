@@ -15,7 +15,7 @@ const childFailure = () => Object.assign(new Error(`Command/argv must not escape
   stdout: `#12 [production-dependencies 1/2] RUN pnpm prune --prod\n${privateText}`,
   stderr: `ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY\n${privateText}`,
 });
-function harness(failures: Record<string, Error> = {}, discoveryChanges: Entry = {}) {
+function harness(failures: Record<string, Error> = {}, discoveryChanges: Entry = {}, deployment = "staging") {
   const entries: Entry[] = [], commands: string[][] = [];
   const injected = new Set<string>();
   let current = "", provisions = 0, envFile = "", generated = "", discoveries = 0;
@@ -42,6 +42,9 @@ function harness(failures: Record<string, Error> = {}, discoveryChanges: Entry =
     envFile = args[args.indexOf("--env-file") + 1];
     generated = await readFile(envFile, "utf8");
     expect(generated).not.toContain("STAGING_PORT=");
+    expect(generated).not.toContain("NODE_PORT=");
+    expect(generated).toContain(deployment === "production" ? "NODE_SECRET_KEY=" : "STAGING_SECRET_KEY=");
+    expect(options?.env?.NODE_SECRET_KEY).toBeUndefined();
     expect(await readFile(args[args.lastIndexOf("-f") + 1], "utf8")).toBe(ephemeralPortOverride);
     expect(options?.env?.STAGING_SECRET_KEY).toBeUndefined();
     maybeFail();
@@ -63,12 +66,12 @@ function harness(failures: Record<string, Error> = {}, discoveryChanges: Entry =
   });
   const restart = vi.fn(async (_base: string, _state: unknown) => { maybeFail(); });
   return { entries, commands, execute, workflow, restart,
-    run: () => runDockerSmoke({ execute, workflow, restart, log: (entry: Entry) => { entries.push(entry); if (entry.status === "start" && !entry.operation) current = String(entry.stage); } }),
+    run: () => runDockerSmoke({ execute, workflow, restart, deployment, log: (entry: Entry) => { entries.push(entry); if (entry.status === "start" && !entry.operation) current = String(entry.stage); } }),
     async assertPrivateAndRemoved() {
       const output = JSON.stringify(entries);
       for (const secret of ["fixture-private-key", "fixture-jwt", "fixture-refresh", "fixture-vapid", "private-subscription", "fixture-subscription-auth"])
         expect(output).not.toContain(secret);
-      for (const line of generated.split("\n").filter(line => /^STAGING_(SECRET_KEY|ADMIN_PASSWORD)=/.test(line)))
+      for (const line of generated.split("\n").filter(line => /^(?:STAGING|NODE)_(SECRET_KEY|ADMIN_PASSWORD)=/.test(line)))
         expect(output).not.toContain(line.split("=")[1]);
       if (envFile) await expect(stat(dirname(envFile))).rejects.toThrow();
     },
@@ -244,4 +247,15 @@ it("cleans the private override/project and never starts HTTP if the healthy con
   expect(h.workflow).not.toHaveBeenCalled();
   expect(h.entries).toContainEqual(expect.objectContaining({ stage: "compose-cleanup", status: "pass" }));
   await h.assertPrivateAndRemoved();
+});
+
+it("runs the complete isolated smoke against canonical production Compose too", async () => {
+  const h = harness({}, {}, "production"); await h.run();
+  expect(h.commands.some(args => args.some(value => value.endsWith("docker-compose.yml")))).toBe(true);
+  expect(h.workflow).toHaveBeenCalledOnce(); expect(h.restart).toHaveBeenCalledOnce();
+  await h.assertPrivateAndRemoved();
+});
+it("offers only project-scoped canonical cleanup and rejects unknown deployment modes", () => {
+  expect(cleanupCommand("chorequest-phase6-aaaaaaaaaaaa", "production")).toContain("-f docker-compose.yml down --volumes");
+  expect(() => cleanupCommand("chorequest-phase6-aaaaaaaaaaaa", "unexpected")).toThrow("Invalid smoke deployment");
 });

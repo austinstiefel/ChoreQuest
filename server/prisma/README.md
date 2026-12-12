@@ -1,3 +1,5 @@
+> Current offline maintenance guide. Python 3.12 is required only on the maintenance/test host, never in the Node application image. Cross-language verification uses `server/tests/fixtures/legacy_python/requirements.txt`. Current deployment: [README](../../README.md).
+
 # SQLite deployment and Python-to-Node migration
 
 These database safety procedures support the integrated Node backend, including

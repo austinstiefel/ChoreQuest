@@ -7,7 +7,7 @@ services:
     image: chorequest-node-provision:phase6
     build:
       context: ..
-      dockerfile: server/Dockerfile.node
+      dockerfile: Dockerfile
       target: provisioner
     environment:
       DATABASE_URL: file:/app/data/chorequest.db
@@ -18,7 +18,7 @@ services:
     image: chorequest-node-staging:phase6
     build:
       context: ..
-      dockerfile: server/Dockerfile.node
+      dockerfile: Dockerfile
       target: runtime
     environment:
       DATABASE_URL: file:/app/data/chorequest.db

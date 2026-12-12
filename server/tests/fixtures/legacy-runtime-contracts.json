@@ -1,0 +1,1066 @@
+{
+  "rest_count": 121,
+  "rest": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "function": "health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/users",
+      "function": "list_users"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/users",
+      "function": "create_user"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/admin/users/{user_id}",
+      "function": "update_user"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/users/{user_id}",
+      "function": "delete_user"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/users/{user_id}/reset-password",
+      "function": "reset_user_password"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/api-keys",
+      "function": "list_api_keys"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/api-keys",
+      "function": "create_api_key"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/api-keys/{key_id}",
+      "function": "revoke_api_key"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/invite-codes",
+      "function": "list_invite_codes"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/invite-codes",
+      "function": "create_invite_code"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/invite-codes/{code_id}",
+      "function": "delete_invite_code"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/audit-log",
+      "function": "list_audit_log"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/settings",
+      "function": "get_settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/settings/features",
+      "function": "get_feature_settings"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/admin/settings",
+      "function": "update_settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/announcements",
+      "function": "list_announcements"
+    },
+    {
+      "method": "POST",
+      "path": "/api/announcements",
+      "function": "create_announcement"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/announcements/{announcement_id}",
+      "function": "delete_announcement"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/setup-status",
+      "function": "get_setup_status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/setup-password",
+      "function": "setup_initial_password"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "function": "login"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/pin-login",
+      "function": "pin_login"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "function": "refresh"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "function": "logout"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "function": "get_me"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/auth/me",
+      "function": "update_me"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/change-password",
+      "function": "change_password"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/set-pin",
+      "function": "set_pin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/avatar/parts",
+      "function": "get_avatar_parts"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/avatar",
+      "function": "save_avatar"
+    },
+    {
+      "method": "GET",
+      "path": "/api/avatar/items",
+      "function": "get_avatar_items"
+    },
+    {
+      "method": "POST",
+      "path": "/api/avatar/items/{item_id}/purchase",
+      "function": "purchase_avatar_item"
+    },
+    {
+      "method": "GET",
+      "path": "/api/calendar",
+      "function": "get_weekly_calendar"
+    },
+    {
+      "method": "POST",
+      "path": "/api/calendar/trade",
+      "function": "propose_trade"
+    },
+    {
+      "method": "POST",
+      "path": "/api/calendar/trade/{notification_id}/accept",
+      "function": "accept_trade"
+    },
+    {
+      "method": "POST",
+      "path": "/api/calendar/trade/{notification_id}/deny",
+      "function": "deny_trade"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/calendar/assignments/{assignment_id}",
+      "function": "remove_assignment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chores/categories",
+      "function": "list_categories"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chores/categories",
+      "function": "create_category"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/chores/categories/{category_id}",
+      "function": "update_category"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/chores/categories/{category_id}",
+      "function": "delete_category"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chores",
+      "function": "list_chores"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chores",
+      "function": "create_chore"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chores/cleanup-all-stale",
+      "function": "cleanup_all_stale"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chores/{chore_id}",
+      "function": "get_chore"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/chores/{chore_id}",
+      "function": "update_chore"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/chores/{chore_id}",
+      "function": "delete_chore"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chores/templates",
+      "function": "list_templates"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chores/{chore_id}/rules",
+      "function": "get_assignment_rules"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chores/{chore_id}/rotation",
+      "function": "get_chore_rotation"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chores/{chore_id}/assign",
+      "function": "assign_chore"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chores/{chore_id}/debug",
+      "function": "debug_chore"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/chores/rules/{rule_id}",
+      "function": "update_assignment_rule"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/chores/rules/{rule_id}",
+      "function": "delete_assignment_rule"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chores/{chore_id}/complete",
+      "function": "complete_chore"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chores/{chore_id}/verify",
+      "function": "verify_chore"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chores/{chore_id}/uncomplete",
+      "function": "uncomplete_chore"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chores/{chore_id}/skip",
+      "function": "skip_chore"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chores/assignments/{assignment_id}/feedback",
+      "function": "add_quest_feedback"
+    },
+    {
+      "method": "POST",
+      "path": "/api/emotes",
+      "function": "send_emote"
+    },
+    {
+      "method": "GET",
+      "path": "/api/events",
+      "function": "list_events"
+    },
+    {
+      "method": "POST",
+      "path": "/api/events",
+      "function": "create_event"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/events/{event_id}",
+      "function": "update_event"
+    },
+    {
+      "method": "POST",
+      "path": "/api/events/{event_id}/end",
+      "function": "end_event"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/events/{event_id}",
+      "function": "delete_event"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "function": "list_notifications"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/unread-count",
+      "function": "unread_count"
+    },
+    {
+      "method": "POST",
+      "path": "/api/notifications/{notification_id}/read",
+      "function": "mark_read"
+    },
+    {
+      "method": "POST",
+      "path": "/api/notifications/read-all",
+      "function": "mark_all_read"
+    },
+    {
+      "method": "POST",
+      "path": "/api/pets/interact",
+      "function": "pet_interact"
+    },
+    {
+      "method": "GET",
+      "path": "/api/points/{user_id}",
+      "function": "get_user_points"
+    },
+    {
+      "method": "POST",
+      "path": "/api/points/{user_id}/bonus",
+      "function": "award_bonus"
+    },
+    {
+      "method": "POST",
+      "path": "/api/points/adjust/{user_id}",
+      "function": "adjust_points"
+    },
+    {
+      "method": "GET",
+      "path": "/api/progress",
+      "function": "get_progress"
+    },
+    {
+      "method": "GET",
+      "path": "/api/push/vapid-public-key",
+      "function": "vapid_public_key"
+    },
+    {
+      "method": "POST",
+      "path": "/api/push/subscribe",
+      "function": "subscribe"
+    },
+    {
+      "method": "POST",
+      "path": "/api/push/unsubscribe",
+      "function": "unsubscribe"
+    },
+    {
+      "method": "GET",
+      "path": "/api/push/status",
+      "function": "push_status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/push/test",
+      "function": "test_push"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rewards/redemptions",
+      "function": "list_redemptions"
+    },
+    {
+      "method": "POST",
+      "path": "/api/rewards/redemptions/{redemption_id}/approve",
+      "function": "approve_redemption"
+    },
+    {
+      "method": "POST",
+      "path": "/api/rewards/redemptions/{redemption_id}/deny",
+      "function": "deny_redemption"
+    },
+    {
+      "method": "POST",
+      "path": "/api/rewards/redemptions/{redemption_id}/fulfill",
+      "function": "fulfill_redemption"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rewards",
+      "function": "list_rewards"
+    },
+    {
+      "method": "POST",
+      "path": "/api/rewards",
+      "function": "create_reward"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rewards/{reward_id}",
+      "function": "get_reward"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/rewards/{reward_id}",
+      "function": "update_reward"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/rewards/{reward_id}",
+      "function": "delete_reward"
+    },
+    {
+      "method": "POST",
+      "path": "/api/rewards/{reward_id}/redeem",
+      "function": "redeem_reward"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rotations",
+      "function": "list_rotations"
+    },
+    {
+      "method": "POST",
+      "path": "/api/rotations",
+      "function": "create_rotation"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/rotations/{rotation_id}",
+      "function": "update_rotation"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/rotations/{rotation_id}",
+      "function": "delete_rotation"
+    },
+    {
+      "method": "POST",
+      "path": "/api/rotations/{rotation_id}/advance",
+      "function": "advance_rotation"
+    },
+    {
+      "method": "GET",
+      "path": "/api/shoutouts",
+      "function": "list_shoutouts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/shoutouts",
+      "function": "create_shoutout"
+    },
+    {
+      "method": "GET",
+      "path": "/api/spin/availability",
+      "function": "check_availability"
+    },
+    {
+      "method": "POST",
+      "path": "/api/spin/spin",
+      "function": "execute_spin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/stats/me",
+      "function": "get_my_stats"
+    },
+    {
+      "method": "GET",
+      "path": "/api/stats/kids",
+      "function": "list_kids"
+    },
+    {
+      "method": "GET",
+      "path": "/api/stats/party",
+      "function": "get_party"
+    },
+    {
+      "method": "GET",
+      "path": "/api/stats/family/{kid_id}",
+      "function": "get_kid_detail"
+    },
+    {
+      "method": "GET",
+      "path": "/api/stats/family",
+      "function": "get_family_stats"
+    },
+    {
+      "method": "GET",
+      "path": "/api/stats/leaderboard",
+      "function": "get_leaderboard"
+    },
+    {
+      "method": "GET",
+      "path": "/api/stats/achievements/all",
+      "function": "get_all_achievements"
+    },
+    {
+      "method": "GET",
+      "path": "/api/stats/{user_id}",
+      "function": "get_user_stats"
+    },
+    {
+      "method": "GET",
+      "path": "/api/stats/history/{user_id}",
+      "function": "get_completion_history"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/stats/achievements/{achievement_id}",
+      "function": "update_achievement"
+    },
+    {
+      "method": "GET",
+      "path": "/api/stats/achievements/{achievement_id}/badge",
+      "function": "get_achievement_badge"
+    },
+    {
+      "method": "POST",
+      "path": "/api/uploads",
+      "function": "upload_file"
+    },
+    {
+      "method": "GET",
+      "path": "/api/uploads/{filename}",
+      "function": "get_upload"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/uploads/{filename}",
+      "function": "delete_upload"
+    },
+    {
+      "method": "GET",
+      "path": "/api/vacation",
+      "function": "list_vacations"
+    },
+    {
+      "method": "POST",
+      "path": "/api/vacation",
+      "function": "create_vacation"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/vacation/{vacation_id}",
+      "function": "cancel_vacation"
+    },
+    {
+      "method": "GET",
+      "path": "/api/wishlist",
+      "function": "list_wishlist"
+    },
+    {
+      "method": "POST",
+      "path": "/api/wishlist",
+      "function": "add_wishlist_item"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/wishlist/{item_id}",
+      "function": "update_wishlist_item"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/wishlist/{item_id}",
+      "function": "delete_wishlist_item"
+    },
+    {
+      "method": "POST",
+      "path": "/api/wishlist/{item_id}/convert",
+      "function": "convert_to_reward"
+    }
+  ],
+  "websocket_emit_sites": 51,
+  "event_types": [
+    "achievement_unlocked",
+    "announcement",
+    "bonus_points",
+    "chore_completed",
+    "chore_verified",
+    "data_changed",
+    "emote",
+    "reward_approved",
+    "reward_denied",
+    "reward_fulfilled",
+    "reward_redeemed",
+    "shoutout",
+    "spin_result",
+    "trade_accepted",
+    "trade_denied",
+    "trade_proposed"
+  ],
+  "flows": [
+    {
+      "source": "backend/achievements.py",
+      "line": 160,
+      "function": "_unlock_achievement",
+      "delivery": "send_to_user",
+      "type": "achievement_unlocked",
+      "call": "ws_manager.send_to_user(user.id, {'type': 'achievement_unlocked', 'data': {'achievement_key': achievement.key, 'title': achievement.title, 'points': achievement.points_reward}})"
+    },
+    {
+      "source": "backend/routers/announcements.py",
+      "line": 70,
+      "function": "create_announcement",
+      "delivery": "broadcast",
+      "type": "announcement",
+      "call": "ws_manager.broadcast({'type': 'announcement', 'data': {'title': body.title, 'message': body.message}})"
+    },
+    {
+      "source": "backend/routers/auth.py",
+      "line": 400,
+      "function": "update_me",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'user'}}, exclude_user=user.id)"
+    },
+    {
+      "source": "backend/routers/avatar.py",
+      "line": 183,
+      "function": "save_avatar",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'user'}}, exclude_user=user.id)"
+    },
+    {
+      "source": "backend/routers/avatar.py",
+      "line": 298,
+      "function": "purchase_avatar_item",
+      "delivery": "send_to_user",
+      "type": "data_changed",
+      "call": "ws_manager.send_to_user(user.id, {'type': 'data_changed', 'data': {'entity': 'avatar_items'}})"
+    },
+    {
+      "source": "backend/routers/calendar.py",
+      "line": 254,
+      "function": "propose_trade",
+      "delivery": "send_to_user",
+      "type": "trade_proposed",
+      "call": "ws_manager.send_to_user(data.target_user_id, {'type': 'trade_proposed', 'data': {'notification_id': notification.id, 'from_user': current_user.display_name, 'assignment_id': assignment.id, 'chore_title': chore_title}})"
+    },
+    {
+      "source": "backend/routers/calendar.py",
+      "line": 301,
+      "function": "accept_trade",
+      "delivery": "send_to_user",
+      "type": "trade_accepted",
+      "call": "ws_manager.send_to_user(proposer_id, {'type': 'trade_accepted', 'data': {'notification_id': proposer_notification.id, 'accepted_by': current_user.display_name, 'assignment_id': assignment.id, 'chore_title': chore_title}})"
+    },
+    {
+      "source": "backend/routers/calendar.py",
+      "line": 314,
+      "function": "accept_trade",
+      "delivery": "send_to_user",
+      "type": "trade_accepted",
+      "call": "ws_manager.send_to_user(current_user.id, {'type': 'trade_accepted', 'data': {'assignment_id': assignment.id, 'chore_title': chore_title}})"
+    },
+    {
+      "source": "backend/routers/calendar.py",
+      "line": 325,
+      "function": "accept_trade",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'assignment'}}, exclude_user=current_user.id)"
+    },
+    {
+      "source": "backend/routers/calendar.py",
+      "line": 358,
+      "function": "deny_trade",
+      "delivery": "send_to_user",
+      "type": "trade_denied",
+      "call": "ws_manager.send_to_user(proposer_id, {'type': 'trade_denied', 'data': {'notification_id': proposer_notification.id, 'denied_by': current_user.display_name, 'assignment_id': assignment.id, 'chore_title': chore_title}})"
+    },
+    {
+      "source": "backend/routers/calendar.py",
+      "line": 428,
+      "function": "remove_assignment",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'assignment'}}, exclude_user=parent.id)"
+    },
+    {
+      "source": "backend/routers/chores.py",
+      "line": 145,
+      "function": "create_category",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast(_CATEGORY_CHANGED, exclude_user=user.id)"
+    },
+    {
+      "source": "backend/routers/chores.py",
+      "line": 168,
+      "function": "update_category",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast(_CATEGORY_CHANGED, exclude_user=user.id)"
+    },
+    {
+      "source": "backend/routers/chores.py",
+      "line": 189,
+      "function": "delete_category",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast(_CATEGORY_CHANGED, exclude_user=user.id)"
+    },
+    {
+      "source": "backend/routers/chores.py",
+      "line": 319,
+      "function": "create_chore",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast(_CHORE_CHANGED, exclude_user=user.id)"
+    },
+    {
+      "source": "backend/routers/chores.py",
+      "line": 420,
+      "function": "update_chore",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast(_CHORE_CHANGED, exclude_user=user.id)"
+    },
+    {
+      "source": "backend/routers/chores.py",
+      "line": 434,
+      "function": "delete_chore",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast(_CHORE_CHANGED, exclude_user=user.id)"
+    },
+    {
+      "source": "backend/routers/chores.py",
+      "line": 691,
+      "function": "assign_chore",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast(_CHORE_CHANGED, exclude_user=user.id)"
+    },
+    {
+      "source": "backend/routers/chores.py",
+      "line": 810,
+      "function": "update_assignment_rule",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast(_CHORE_CHANGED, exclude_user=user.id)"
+    },
+    {
+      "source": "backend/routers/chores.py",
+      "line": 829,
+      "function": "delete_assignment_rule",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast(_CHORE_CHANGED, exclude_user=user.id)"
+    },
+    {
+      "source": "backend/routers/chores.py",
+      "line": 918,
+      "function": "complete_chore",
+      "delivery": "send_to_parents",
+      "type": "chore_completed",
+      "call": "ws_manager.send_to_parents({'type': 'chore_completed', 'data': {'chore_id': chore.id, 'chore_title': chore.title, 'user_id': user.id, 'user_display_name': user.display_name, 'points': chore.points, 'assignment_id': assignment.id}}, parent_ids)"
+    },
+    {
+      "source": "backend/routers/chores.py",
+      "line": 1133,
+      "function": "verify_chore",
+      "delivery": "send_to_user",
+      "type": "chore_verified",
+      "call": "ws_manager.send_to_user(assignment.user_id, {'type': 'chore_verified', 'data': ws_data})"
+    },
+    {
+      "source": "backend/routers/chores.py",
+      "line": 1222,
+      "function": "uncomplete_chore",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast(_CHORE_CHANGED, exclude_user=user.id)"
+    },
+    {
+      "source": "backend/routers/chores.py",
+      "line": 1253,
+      "function": "skip_chore",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast(_CHORE_CHANGED, exclude_user=user.id)"
+    },
+    {
+      "source": "backend/routers/emotes.py",
+      "line": 29,
+      "function": "send_emote",
+      "delivery": "broadcast",
+      "type": "emote",
+      "call": "ws_manager.broadcast({'type': 'emote', 'data': {'user_id': current_user.id, 'user_name': current_user.display_name or current_user.username, 'emote': body.emote, 'target_user_id': body.target_user_id}})"
+    },
+    {
+      "source": "backend/routers/events.py",
+      "line": 82,
+      "function": "create_event",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'event'}}, exclude_user=parent.id)"
+    },
+    {
+      "source": "backend/routers/events.py",
+      "line": 117,
+      "function": "update_event",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'event'}})"
+    },
+    {
+      "source": "backend/routers/events.py",
+      "line": 137,
+      "function": "end_event",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'event'}})"
+    },
+    {
+      "source": "backend/routers/events.py",
+      "line": 156,
+      "function": "delete_event",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'event'}})"
+    },
+    {
+      "source": "backend/routers/points.py",
+      "line": 126,
+      "function": "award_bonus",
+      "delivery": "send_to_user",
+      "type": "bonus_points",
+      "call": "ws_manager.send_to_user(user.id, {'type': 'bonus_points', 'data': {'amount': body.amount, 'description': body.description, 'new_balance': user.points_balance}})"
+    },
+    {
+      "source": "backend/routers/points.py",
+      "line": 199,
+      "function": "adjust_points",
+      "delivery": "send_to_user",
+      "type": "data_changed",
+      "call": "ws_manager.send_to_user(user.id, {'type': 'data_changed', 'data': {'entity': 'points', 'new_balance': user.points_balance}})"
+    },
+    {
+      "source": "backend/routers/rewards.py",
+      "line": 102,
+      "function": "approve_redemption",
+      "delivery": "send_to_user",
+      "type": "reward_approved",
+      "call": "ws_manager.send_to_user(redemption.user_id, {'type': 'reward_approved', 'data': {'redemption_id': redemption.id, 'reward_title': redemption.reward.title}})"
+    },
+    {
+      "source": "backend/routers/rewards.py",
+      "line": 111,
+      "function": "approve_redemption",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'redemption'}}, exclude_user=redemption.user_id)"
+    },
+    {
+      "source": "backend/routers/rewards.py",
+      "line": 178,
+      "function": "deny_redemption",
+      "delivery": "send_to_user",
+      "type": "reward_denied",
+      "call": "ws_manager.send_to_user(kid.id, {'type': 'reward_denied', 'data': {'redemption_id': redemption.id, 'reward_title': redemption.reward.title, 'points_refunded': redemption.points_spent}})"
+    },
+    {
+      "source": "backend/routers/rewards.py",
+      "line": 228,
+      "function": "fulfill_redemption",
+      "delivery": "send_to_user",
+      "type": "reward_fulfilled",
+      "call": "ws_manager.send_to_user(redemption.user_id, {'type': 'reward_fulfilled', 'data': {'redemption_id': redemption.id, 'reward_title': redemption.reward.title}})"
+    },
+    {
+      "source": "backend/routers/rewards.py",
+      "line": 238,
+      "function": "fulfill_redemption",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'redemption'}}, exclude_user=redemption.user_id)"
+    },
+    {
+      "source": "backend/routers/rewards.py",
+      "line": 284,
+      "function": "create_reward",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'reward'}}, exclude_user=current_user.id)"
+    },
+    {
+      "source": "backend/routers/rewards.py",
+      "line": 324,
+      "function": "update_reward",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'reward'}}, exclude_user=current_user.id)"
+    },
+    {
+      "source": "backend/routers/rewards.py",
+      "line": 345,
+      "function": "delete_reward",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'reward'}}, exclude_user=current_user.id)"
+    },
+    {
+      "source": "backend/routers/rewards.py",
+      "line": 441,
+      "function": "redeem_reward",
+      "delivery": "send_to_user",
+      "type": "reward_redeemed",
+      "call": "ws_manager.send_to_user(current_user.id, {'type': 'reward_redeemed', 'data': {'redemption_id': redemption.id, 'reward_title': reward.title, 'points_spent': reward.point_cost, 'status': 'approved'}})"
+    },
+    {
+      "source": "backend/routers/rotations.py",
+      "line": 56,
+      "function": "create_rotation",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'rotation'}})"
+    },
+    {
+      "source": "backend/routers/rotations.py",
+      "line": 90,
+      "function": "update_rotation",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'rotation'}})"
+    },
+    {
+      "source": "backend/routers/rotations.py",
+      "line": 111,
+      "function": "delete_rotation",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'rotation'}})"
+    },
+    {
+      "source": "backend/routers/rotations.py",
+      "line": 141,
+      "function": "advance_rotation",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'rotation'}})"
+    },
+    {
+      "source": "backend/routers/shoutouts.py",
+      "line": 113,
+      "function": "create_shoutout",
+      "delivery": "broadcast",
+      "type": "shoutout",
+      "call": "ws_manager.broadcast({'type': 'shoutout', 'data': {'from_user_id': current_user.id, 'from_user_name': from_name, 'to_user_id': body.to_user_id, 'to_user_name': to_name, 'message': body.message, 'emoji': body.emoji}})"
+    },
+    {
+      "source": "backend/routers/spin.py",
+      "line": 164,
+      "function": "execute_spin",
+      "delivery": "send_to_user",
+      "type": "spin_result",
+      "call": "ws_manager.send_to_user(user.id, {'type': 'spin_result', 'data': {'points_won': points_won}})"
+    },
+    {
+      "source": "backend/routers/wishlist.py",
+      "line": 69,
+      "function": "add_wishlist_item",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'wishlist'}}, exclude_user=user.id)"
+    },
+    {
+      "source": "backend/routers/wishlist.py",
+      "line": 102,
+      "function": "update_wishlist_item",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'wishlist'}}, exclude_user=user.id)"
+    },
+    {
+      "source": "backend/routers/wishlist.py",
+      "line": 127,
+      "function": "delete_wishlist_item",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'wishlist'}}, exclude_user=user.id)"
+    },
+    {
+      "source": "backend/routers/wishlist.py",
+      "line": 167,
+      "function": "convert_to_reward",
+      "delivery": "send_to_user",
+      "type": "data_changed",
+      "call": "ws_manager.send_to_user(kid_user_id, {'type': 'data_changed', 'data': {'entity': 'wishlist'}})"
+    },
+    {
+      "source": "backend/routers/wishlist.py",
+      "line": 168,
+      "function": "convert_to_reward",
+      "delivery": "broadcast",
+      "type": "data_changed",
+      "call": "ws_manager.broadcast({'type': 'data_changed', 'data': {'entity': 'reward'}}, exclude_user=parent.id)"
+    }
+  ],
+  "jobs": [
+    {
+      "source": "backend/main.py",
+      "function": "reset_stale_streaks",
+      "line": 29
+    },
+    {
+      "source": "backend/main.py",
+      "function": "daily_reset_task",
+      "line": 78
+    }
+  ],
+  "notification_urls": {
+    "chore_assigned": "/chores",
+    "chore_completed": "/",
+    "chore_verified": "/",
+    "achievement_unlocked": "/profile",
+    "bonus_points": "/",
+    "streak_milestone": "/",
+    "trade_proposed": "/calendar",
+    "trade_accepted": "/calendar",
+    "trade_denied": "/calendar",
+    "reward_approved": "/rewards",
+    "reward_denied": "/rewards",
+    "announcement": "/party",
+    "quest_feedback": "/"
+  }
+}

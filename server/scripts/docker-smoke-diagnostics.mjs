@@ -88,9 +88,12 @@ export function safeContainerState(stdout) {
   }));
 }
 
-export function cleanupCommand(project) {
+export function cleanupCommand(project, deployment = "staging") {
+  if (!["staging", "production"].includes(deployment)) throw new Error("Invalid smoke deployment");
+  const production = deployment === "production";
   if (!/^chorequest-phase6-[a-f0-9]{12}$/.test(project)) throw new Error("Invalid disposable project identifier");
   // Linux CI / repository root. Placeholders only parse `down`; never start app.
+  if (production) return `NODE_SECRET_KEY=cleanup-only-placeholder NODE_VAPID_CONTACT=mailto:cleanup@example.invalid docker compose --project-name ${project} --env-file /dev/null -f docker-compose.yml down --volumes --remove-orphans --timeout 75`;
   return `STAGING_SECRET_KEY=cleanup-only-placeholder STAGING_ADMIN_PASSWORD=cleanup-only-placeholder docker compose --project-name ${project} --env-file /dev/null -f server/compose.staging.yml down --volumes --remove-orphans --timeout 75`;
 }
 
